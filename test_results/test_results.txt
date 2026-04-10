@@ -1,0 +1,72 @@
+Manual Test Results:
+
+******************************
+
+python embedding_pipeline.py --openai-key [OPENAI_API_KEY] --data-path ./data_text
+
+2026-02-16 18:03:07,122 - INFO - Initializing ChromaDB Embedding Pipeline...
+2026-02-16 18:03:07,424 - INFO - Anonymized telemetry enabled. See                     https://docs.trychroma.com/telemetry for more information.
+2026-02-16 18:03:07,995 - INFO - Initialized pipeline: collection='nasa_space_missions', chunk_size=768, chunk_overlap=192
+2026-02-16 18:03:07,995 - INFO - Starting text data processing with update mode: skip
+2026-02-16 18:03:07,996 - INFO - Scanning directory: data_text\apollo11
+2026-02-16 18:03:07,996 - INFO - Found 6 text files in apollo11
+2026-02-16 18:03:07,996 - INFO - Scanning directory: data_text\apollo13
+2026-02-16 18:03:07,996 - INFO - Found 3 text files in apollo13
+2026-02-16 18:03:07,996 - INFO - Scanning directory: data_text\challenger
+2026-02-16 18:03:07,997 - INFO - Found 3 text files in challenger
+2026-02-16 18:03:07,997 - INFO - Number of files to process: 12
+2026-02-16 18:03:07,997 - INFO - Files by mission:
+2026-02-16 18:03:07,997 - INFO -   apollo_11: 6 files
+2026-02-16 18:03:07,997 - INFO -   apollo_13: 3 files
+2026-02-16 18:03:07,997 - INFO -   challenger: 3 files
+2026-02-16 18:03:10,161 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/embeddings "HTTP/1.1 200 OK"
+...
+2026-02-16 18:09:41,632 - INFO - Processed 109-AAG_STS-51L_Mission_Audio_transcript.txt: 178 chunks (added=178, updated=0, skipped=0)
+2026-02-16 18:09:41,632 - INFO - ********************************************************************************
+2026-02-16 18:09:41,632 - INFO - Process finished.
+2026-02-16 18:09:41,632 - INFO - ********************************************************************************
+2026-02-16 18:09:41,632 - INFO - Files processed: 12
+2026-02-16 18:09:41,632 - INFO - Total chunks created: 11942
+2026-02-16 18:09:41,633 - INFO - Documents added: 11942
+2026-02-16 18:09:41,633 - INFO - Documents updated: 0
+2026-02-16 18:09:41,633 - INFO - Documents skipped: 0
+2026-02-16 18:09:41,633 - INFO - Errors: 0
+2026-02-16 18:09:41,633 - INFO - Processing time: 393.64 seconds
+2026-02-16 18:09:41,633 - INFO - ********************************************************************************
+2026-02-16 18:09:41,633 - INFO - PROCESSING BREAKDOWN:
+2026-02-16 18:09:41,634 - INFO - ********************************************************************************
+2026-02-16 18:09:41,634 - INFO -   apollo_11: 6 files, 6496 chunks
+2026-02-16 18:09:41,634 - INFO -   Added: 6496, Updated: 0, Skipped: 0
+2026-02-16 18:09:41,634 - INFO -   apollo_13: 3 files, 4766 chunks
+2026-02-16 18:09:41,634 - INFO -   Added: 4766, Updated: 0, Skipped: 0
+2026-02-16 18:09:41,634 - INFO -   challenger: 3 files, 680 chunks
+2026-02-16 18:09:41,634 - INFO -   Added: 680, Updated: 0, Skipped: 0
+2026-02-16 18:09:41,637 - INFO - ********************************************************************************
+2026-02-16 18:09:41,637 - INFO - COLLECTION: nasa_space_missions
+2026-02-16 18:09:41,637 - INFO - ********************************************************************************
+2026-02-16 18:09:41,637 - INFO - Total documents: 11942
+2026-02-16 18:09:41,637 - INFO - Batch completed successfully!
+
+Result: PASSED.
+
+******************************
+
+python embedding_pipeline.py --openai-key [OPENAI_API_KEY] --stats-only
+
+2026-02-16 18:11:39,586 - INFO - Initializing ChromaDB Embedding Pipeline...
+2026-02-16 18:11:39,890 - INFO - Anonymized telemetry enabled. See                     https://docs.trychroma.com/telemetry for more information.
+2026-02-16 18:11:40,455 - INFO - Initialized pipeline: collection='nasa_space_missions', chunk_size=768, chunk_overlap=192
+2026-02-16 18:11:40,455 - INFO - Statistics:
+2026-02-16 18:11:41,112 - INFO - total_documents: 11942
+2026-02-16 18:11:41,112 - INFO - missions: {'apollo_11': 6496, 'apollo_13': 4766, 'challenger': 680}
+2026-02-16 18:11:41,113 - INFO - data_types: {'text_extract': 6537, 'transcript': 4917, 'flight_plan': 488}
+2026-02-16 18:11:41,113 - INFO - document_categories: {'evaluation_report': 782, 'public_affairs_officer': 4639, 'technical': 3735, 'command_module': 629, 'flight_plan': 488, 'nasa_archive': 989, 'mission_audio': 680}
+2026-02-16 18:11:41,113 - INFO - file_types: {'text': 11942}
+
+Result: PASSED.
+
+******************************
+
+streamlit run chat.py
+
+Result: PASSED.
