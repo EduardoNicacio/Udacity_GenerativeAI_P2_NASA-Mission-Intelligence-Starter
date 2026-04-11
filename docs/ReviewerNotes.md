@@ -13,4 +13,3 @@ Congratulations on completing a very high-quality submission! You have built a s
 - **Enhanced Data Sanitization**: Implementing checksums or MD5 hashes for your text chunks would make your data ingestion pipeline more resilient to duplicate content.
 - **Metric Expansion**: Adding "Answer Correctness" to your evaluation suite would provide a more direct measure of whether the model is actually giving the right facts.
 - **UI Tooltips**: Adding small descriptions of the RAGAS metrics in the sidebar would make the system more accessible to users who aren't familiar with RAG evaluation.
-- 
