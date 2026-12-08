@@ -25,17 +25,25 @@ Typical usage
 """
 
 import logging
+from pathlib import Path
 from typing import Dict, List
 from openai import OpenAI
 
-# Configure logging
+# Configure logging.  The log directory is git-ignored and therefore absent in a
+# fresh checkout; create it (or fall back to console logging) before building
+# the FileHandler so importing this module never fails at startup.
+LOG_DIR = Path(__file__).resolve().parent / "logs"
+try:
+    LOG_DIR.mkdir(parents=True, exist_ok=True)
+    _log_handlers = [logging.FileHandler(LOG_DIR / "llm_client.log")]
+except OSError:
+    _log_handlers = []
+_log_handlers.append(logging.StreamHandler())
+
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s - %(levelname)s - %(message)s",
-    handlers=[
-        logging.FileHandler("logs/llm_client.log"),
-        logging.StreamHandler(),
-    ],
+    handlers=_log_handlers,
 )
 logger = logging.getLogger(__name__)
 
@@ -60,7 +68,7 @@ def generate_response(
     user_message: str,
     context: str,
     conversation_history: List[Dict],
-    model: str = "gpt-3.5-turbo",  # Defaults to the cheapest model
+    model: str = "gpt-4o-mini",  # Low-cost model available to most organizations
     temperature: float = 0.3,  # Tested with different temperatures, but this one presented the best balance
     max_tokens: int = 500,  # Maybe I should let the users to change this via UI...
 ) -> str:
@@ -89,9 +97,9 @@ def generate_response(
         Ordered list of previous dialogue turns.  Each dictionary must contain at least ``"role"``
         (e.g., ``"assistant"`` or ``"user"``) and ``"content"`` keys; any additional keys are ignored.
     model : str, optional
-        Identifier for the OpenAI model to use.  Defaults to ``"gpt-3.5-turbo"`` - the cheapest available
+        Identifier for the OpenAI model to use.  Defaults to ``"gpt-4o-mini"`` - a low-cost model
         GPT-3.5 model that still provides high-quality responses.  Other supported values include
-        ``"gpt-4"``, ``"gpt-4o"``, etc.
+        ``"gpt-4o"``, ``"gpt-4.1-mini"``, etc.
     temperature : float, optional
         Sampling temperature; lower values make output more deterministic.  Must be in the range [0, 2].
         Defaults to ``0.3`` after empirical testing on NASA-mission queries.

@@ -4,7 +4,8 @@ This module provides utilities for evaluating Retrieval-Augmented Generation (RA
 responses in both real-time and batch modes using the :mod:`ragas` library.  It
 supports a suite of metrics including **Response Relevancy**, **Faithfulness**,
 **BLEU**, and **ROUGE**.  The evaluator is lightweight: it creates an LLM wrapper
-(`gpt-3.5-turbo`) and an embeddings model (`text-embedding-3-small`) on demand.
+(`gpt-4o-mini` by default, override with ``RAGAS_EVALUATOR_MODEL``) and an
+embeddings model (`text-embedding-3-small`) on demand.
 If the :mod:`ragas` package is not available, all public functions return a
 dictionary containing an ``"error"`` key with a human-readable message.
 
@@ -40,12 +41,44 @@ Notes
 """
 
 import os
+import sys
 import json
 import asyncio
 import logging
+import argparse
+from datetime import datetime
+from pathlib import Path
 from typing import Dict, List, Optional, Any
 
+import llm_client
+import rag_client
+
+# Configure logging.  The log directory is git-ignored and absent in a fresh
+# checkout; create it (or fall back to console logging) before building the
+# FileHandler so importing this module never fails at startup.
+LOG_DIR = Path(__file__).resolve().parent / "logs"
+try:
+    LOG_DIR.mkdir(parents=True, exist_ok=True)
+    _log_handlers = [logging.FileHandler(LOG_DIR / "ragas_evaluator.log")]
+except OSError:
+    _log_handlers = []
+_log_handlers.append(logging.StreamHandler())
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s - %(levelname)s - %(message)s",
+    handlers=_log_handlers,
+)
 logger = logging.getLogger(__name__)
+
+# Defaults shared by the Streamlit app and the command-line batch runner.
+DEFAULT_CHROMA_DIR = "./chroma_db"
+DEFAULT_COLLECTION_NAME = "nasa_space_missions"
+DEFAULT_RESULTS_PATH = os.path.join("test_results", "batch_evaluation_results.json")
+# Model used by the RAGAS metrics (LLM-as-judge).  Override with
+# RAGAS_EVALUATOR_MODEL if the default is unavailable for your organization.
+DEFAULT_EVALUATOR_MODEL = os.getenv("RAGAS_EVALUATOR_MODEL", "gpt-4o-mini")
+DEFAULT_GENERATION_MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
 
 # RAGAS imports
 try:
@@ -65,20 +98,38 @@ except ImportError:
     RAGAS_AVAILABLE = False
 
 
+# A single, long-lived event loop is reused for every synchronous evaluation
+# call.  RAGAS keeps async executors bound to the loop that first used them, so
+# creating (and closing) a new loop per metric produced
+# ``RuntimeError: Event loop is closed`` on the second metric, which previously
+# degraded Faithfulness to a silent 0.0 score.
+_EVENT_LOOP: Optional[asyncio.AbstractEventLoop] = None
+
+
+def _get_event_loop() -> asyncio.AbstractEventLoop:
+    """Return a persistent event loop used for synchronous metric execution."""
+    global _EVENT_LOOP
+    if _EVENT_LOOP is None or _EVENT_LOOP.is_closed():
+        _EVENT_LOOP = asyncio.new_event_loop()
+        asyncio.set_event_loop(_EVENT_LOOP)
+    return _EVENT_LOOP
+
+
 def _run_async(coroutine):
     """Execute an awaitable coroutine in a synchronous context.
 
     The helper abstracts the differences between running inside an existing
-    event loop (e.g., Streamlit, Jupyter) and starting a new one.  If a loop is
-    already running it patches the loop with :mod:`nest_asyncio` to allow nested
-    ``run_until_complete`` calls; otherwise it creates a fresh event loop.
+    event loop (e.g., Streamlit, Jupyter) and running in a plain synchronous
+    Python process.  If a loop is already running it patches the loop with
+    :mod:`nest_asyncio` to allow nested ``run_until_complete`` calls;
+    otherwise it reuses a **persistent** event loop so that objects created by
+    RAGAS on that loop (executors, async clients) stay usable across metrics.
 
     Parameters
     ----------
     coroutine : Awaitable[Any]
         The coroutine object returned by an async function that should be
-        executed immediately.  Typically this is a call to a RAGAS metric's
-        :meth:`single_turn_ascore` method.
+        executed immediately (typically :func:`_score_metrics`).
 
     Returns
     -------
@@ -90,8 +141,7 @@ def _run_async(coroutine):
     Notes
     -----
     * This wrapper is used internally by :func:`evaluate_response_quality`
-    and :func:`_score_metric` to run asynchronous metric calculations in a
-    synchronous workflow.
+    to run asynchronous metric calculations in a synchronous workflow.
     * When an event loop is already running (e.g., inside Streamlit), the
     ``nest_asyncio`` patch ensures that nested calls to
     ``loop.run_until_complete`` do not raise ``RuntimeError: This event
@@ -108,42 +158,40 @@ def _run_async(coroutine):
 
         nest_asyncio.apply()
         return loop.run_until_complete(coroutine)
-    else:
-        return asyncio.run(coroutine)
+
+    return _get_event_loop().run_until_complete(coroutine)
 
 
-async def _score_metric(metric, sample):
-    """Compute a single RAGAS metric asynchronously.
+async def _score_metrics(metrics_to_run, sample) -> Dict[str, float]:
+    """Compute every RAGAS metric for one sample inside a single event loop.
 
     Parameters
     ----------
-    metric : ragas.metrics.Metric
-        An instance of a RAGAS metric (e.g., ``ResponseRelevancy``,
-        ``Faithfulness``, ``BleuScore``).  The metric is expected to expose the
-        asynchronous method :meth:`single_turn_ascore`.
+    metrics_to_run : list[tuple[str, ragas.metrics.Metric]]
+        Ordered ``(metric_name, metric)`` pairs (e.g. ``response_relevancy``,
+        ``faithfulness``, ``bleu_score``, ``rouge_score``).
     sample : ragas.SingleTurnSample
-        The sample containing the user query, model response, retrieved contexts,
-        and an optional reference answer.  This object is constructed by
-        :func:`evaluate_response_quality` before being passed to this helper.
+        The sample containing the user query, model response, retrieved
+        contexts and optional reference answer.
 
     Returns
     -------
-    float | None
-        The numeric score produced by the metric.  Some metrics may return
-        ``None`` if they cannot compute a value (e.g., due to missing context).
-        Callers should treat ``None`` as an absence of a valid score and handle
-        it accordingly.
-
-    Notes
-    -----
-    * This coroutine is awaited inside :func:`evaluate_response_quality` via the
-    helper :func:`_run_async`.  It isolates the metric calculation from the
-    surrounding synchronous logic.
-    * If the underlying metric raises an exception, it propagates to the caller
-    and is caught by the calling function, which logs a warning and assigns
-    a score of ``0.0`` for that metric.
+    dict[str, float]
+        Metric name mapped to its score.  A metric that raises is logged and
+        reported as ``0.0`` without preventing the remaining metrics (and
+        questions) from being evaluated.
     """
-    return await metric.single_turn_ascore(sample)
+    results: Dict[str, float] = {}
+    for metric_name, metric in metrics_to_run:
+        try:
+            score = await metric.single_turn_ascore(sample)
+            results[metric_name] = float(score) if score is not None else 0.0
+        except Exception as e:
+            logger.warning(
+                f"Couldn't calculate the score for metric {metric_name}: {e}"
+            )
+            results[metric_name] = 0.0
+    return results
 
 
 def evaluate_response_quality(
@@ -188,7 +236,8 @@ def evaluate_response_quality(
     * It looks for an OpenAI API key in the environment variables
     ``OPENAI_API_KEY`` and, as a fallback, ``CHROMA_OPENAI_API_KEY``.  If no
     key is found, evaluation fails with an error message.
-    * The LLM wrapper uses ``gpt-3.5-turbo`` for cost efficiency; if the API key
+    * The LLM wrapper uses ``gpt-4o-mini`` by default (override it with the
+    ``RAGAS_EVALUATOR_MODEL`` environment variable); if the API key
     starts with ``"voc"``, it points to the Vocareum endpoint.
     * Metric failures are logged as warnings and result in a score of ``0.0``
     for that metric.
@@ -219,7 +268,7 @@ def evaluate_response_quality(
 
         evaluator_llm = LangchainLLMWrapper(  # type: ignore
             ChatOpenAI(  # type: ignore
-                model="gpt-3.5-turbo",
+                model=DEFAULT_EVALUATOR_MODEL,
                 api_key=api_key,  # type: ignore
                 base_url=(
                     "https://openai.vocareum.com/v1"
@@ -267,18 +316,9 @@ def evaluate_response_quality(
             reference=reference if reference and reference.strip() else None,
         )
 
-        # Evaluate each metric
-        results: Dict[str, float] = {}
-
-        for metric_name, metric in metrics_to_run:
-            try:
-                score = _run_async(_score_metric(metric, sample))
-                results[metric_name] = float(score) if score is not None else 0.0
-            except Exception as e:
-                logger.warning(
-                    f"Couldn't calculate the score for metric {metric_name}: {e}"
-                )
-                results[metric_name] = 0.0
+        # Evaluate every metric inside one coroutine (and therefore one event
+        # loop); this keeps RAGAS executors valid across metrics.
+        results = _run_async(_score_metrics(metrics_to_run, sample))
 
         logger.debug(f"Computed metrics: {list(results.keys())}")
         return results
@@ -288,79 +328,212 @@ def evaluate_response_quality(
         return {"error": f"Evaluation failed: {str(e)}"}  # type: ignore
 
 
+def _extract_sources(results: Optional[Dict]) -> List[Dict[str, Any]]:
+    """Return source identifiers for the chunks retrieved for a question.
+
+    Each entry corresponds to one raw ChromaDB result (before deduplication)
+    and carries the document id plus the mission/source/category metadata, so
+    the saved batch report shows exactly which evidence was retrieved.
+    """
+    if not isinstance(results, dict):
+        return []
+
+    ids = results.get("ids") or []
+    metadatas = results.get("metadatas") or []
+
+    if ids and isinstance(ids[0], (list, tuple)):
+        ids = ids[0]
+    if metadatas and isinstance(metadatas[0], (list, tuple)):
+        metadatas = metadatas[0]
+
+    sources: List[Dict[str, Any]] = []
+    for index, metadata in enumerate(metadatas):
+        metadata = metadata if isinstance(metadata, dict) else {}
+        sources.append(
+            {
+                "id": ids[index] if index < len(ids) else None,
+                "mission": metadata.get("mission"),
+                "source": metadata.get("source"),
+                "document_category": metadata.get("document_category"),
+                "data_type": metadata.get("data_type"),
+                "chunk_index": metadata.get("chunk_index"),
+            }
+        )
+    return sources
+
+
 def evaluate_batch(
     dataset_path: str,
+    chroma_dir: str = DEFAULT_CHROMA_DIR,
+    collection_name: str = DEFAULT_COLLECTION_NAME,
+    openai_api_key: Optional[str] = None,
+    model: str = DEFAULT_GENERATION_MODEL,
+    n_results: int = 3,
+    mission_filter: Optional[str] = None,
+    output_path: Optional[str] = DEFAULT_RESULTS_PATH,
 ) -> Dict[str, Any]:
-    """Run batch evaluation on a dataset file.
+    """Run the full RAG pipeline over a dataset and evaluate generated answers.
 
-    The function supports two simple formats:
-        * **JSON** - a list of objects each containing at least
-        ``question``, ``answer`` (or ``expected_answer``), and optionally
-        ``contexts``.
-        * **Plain-text** - the legacy ``evaluation_dataset.txt`` format where
-        questions, answers, and categories are prefixed with ``Q:``,
-        ``A:`` or ``Category:``.
+    For every question the function performs the same steps as the chat
+    application instead of scoring the reference answer against itself:
+
+    1. retrieve the top ``n_results`` chunks from the configured collection
+       (optionally restricted to one mission),
+    2. build the source-attributed context string from those excerpts,
+    3. generate the model's answer from that context,
+    4. score the **generated** answer with RAGAS using the retrieved excerpts,
+       keeping the dataset's ``expected_answer`` only as an independent
+       reference for BLEU/ROUGE.
 
     Parameters
     ----------
     dataset_path : str
-        Path to the dataset file.  The function will read the file from disk;
-        if it does not exist an error dictionary is returned.
+        Path to a plain-text (``Q:``/``A:``/``Category:``) or JSON dataset.
+        The text parser stores ``A:`` lines as ``expected_answer``, which is
+        used as the evaluation reference only.
+    chroma_dir : str
+        Persistence directory of the ChromaDB collection to query.
+    collection_name : str
+        Name of the collection created by the embedding pipeline.
+    openai_api_key : str, optional
+        Key used for retrieval embeddings, answer generation and evaluation.
+        Falls back to ``OPENAI_API_KEY`` / ``CHROMA_OPENAI_API_KEY``.
+    model : str
+        Chat model used to generate the answers.
+    n_results : int
+        Number of chunks retrieved per question (runtime top-k).
+    mission_filter : str, optional
+        Restrict retrieval to a single mission (e.g. ``apollo_13``).
+    output_path : str, optional
+        Where to write the JSON report.  Pass ``None`` to skip saving.
 
     Returns
     -------
     dict[str, Any]
-        A dictionary with two keys:
-        * ``per_question`` - a list of dictionaries each containing the
-        original question and a nested ``scores`` mapping produced by
-        :func:`evaluate_response_quality`.  If evaluation fails for an item,
-        the ``scores`` entry contains a single key ``"error"``
-        with a human-readable message.
-        * ``aggregate`` - a summary statistics dictionary per metric with
-        keys ``mean``, ``min``, ``max``, and ``count``.  Only numeric scores
-        are aggregated; entries containing an ``"error"`` key are ignored.
+        ``metadata`` (configuration + output path), ``per_question`` (question,
+        reference, generated answer, retrieved excerpts, source identifiers and
+        metric scores or error) and ``aggregate`` (mean/min/max/count per
+        metric, computed only from successful numeric scores).
 
     Notes
     -----
-    * The function delegates to :func:`_load_dataset` for parsing the file.
-    Unsupported formats or malformed JSON will raise an exception that is
-    caught by this wrapper, resulting in an error dictionary.
-    * If a dataset item lacks ``contexts``, the evaluator falls back to using
-    the answer itself as the sole context.  This mirrors the behavior of
-    :func:`evaluate_response_quality`.
-    * The reference for BLEU/ROUGE is taken from the ``reference`` key if
-    present; otherwise it defaults to ``expected_answer`` or ``answer``.
-    * Metrics are aggregated only when a numeric score is returned; any
-    ``"error"`` entries are ignored.  The aggregate dictionary therefore
-    reflects the performance of successfully evaluated items only.
+    * The collection is opened once, with the same OpenAI embedding function
+      used during ingestion, so question embeddings match document embeddings.
+    * If a question yields no retrieved context or the generation fails, the
+      per-question record carries an ``error`` instead of a fake context; the
+      remaining questions still run.
+    * Dataset items that provide their own ``contexts`` (JSON datasets) keep
+      them; the bundled text dataset has none, so retrieval always runs.
     """
     if not os.path.exists(dataset_path):
         return {"error": f"Dataset file not found: {dataset_path}"}
 
-    questions = _load_dataset(dataset_path)
+    try:
+        questions = _load_dataset(dataset_path)
+    except Exception as e:
+        return {"error": f"Failed to load dataset {dataset_path}: {e}"}
+
     if not questions:
         return {"error": "No questions loaded from dataset"}
+
+    api_key = rag_client.normalize_api_key(
+        openai_api_key
+        or os.getenv("OPENAI_API_KEY")
+        or os.getenv("CHROMA_OPENAI_API_KEY")
+    )
+    if not api_key:
+        return {
+            "error": (
+                "No OpenAI API key available. Provide --openai-key or set "
+                "OPENAI_API_KEY / CHROMA_OPENAI_API_KEY."
+            )
+        }
+
+    # Make the key used for generation visible to the RAGAS wrappers as well.
+    if openai_api_key:
+        os.environ["OPENAI_API_KEY"] = openai_api_key
+    else:
+        os.environ.setdefault("OPENAI_API_KEY", api_key)
+
+    collection, success, error = rag_client.initialize_rag_system(
+        chroma_dir, collection_name, openai_api_key=api_key
+    )
+    if not success:
+        return {"error": f"Failed to initialise RAG system: {error}"}
 
     per_question: List[Dict[str, Any]] = []
     all_scores: Dict[str, List[float]] = {}
 
     for item in questions:
-        q = item.get("question", "")
-        a = item.get("answer", item.get("expected_answer", ""))
-        ctxs = item.get("contexts", [])
-        ref = item.get("reference", item.get("expected_answer", ""))
+        question = (item.get("question") or "").strip()
+        reference = (
+            item.get("expected_answer") or item.get("reference") or ""
+        ).strip()
+        record: Dict[str, Any] = {
+            "question": question,
+            "category": item.get("category", ""),
+            "reference": reference,
+            "generated_answer": "",
+            "retrieved_contexts": [],
+            "retrieved_sources": [],
+        }
 
-        if not a:
-            per_question.append(
-                {
-                    "question": q,
-                    "scores": {"error": "No answer provided for evaluation"},
-                }
-            )
+        if not question:
+            record["scores"] = {"error": "Question cannot be empty"}
+            per_question.append(record)
             continue
 
-        scores = evaluate_response_quality(q, a, ctxs if ctxs else [a], reference=ref)
-        per_question.append({"question": q, "scores": scores})
+        try:
+            retrieved = rag_client.retrieve_documents(
+                collection,
+                question,
+                n_results=n_results,
+                mission_filter=mission_filter,
+            )
+            context, contexts = rag_client.build_context(retrieved)
+            record["retrieved_contexts"] = contexts
+            record["retrieved_sources"] = _extract_sources(retrieved)
+
+            if contexts:
+                answer = llm_client.generate_response(
+                    api_key,
+                    question,
+                    context,
+                    conversation_history=[],
+                    model=model,
+                )
+            else:
+                answer = ""
+
+            record["generated_answer"] = answer or ""
+
+            if not contexts:
+                record["scores"] = {
+                    "error": "No documents retrieved for this question"
+                }
+                per_question.append(record)
+                continue
+
+            if not answer or not answer.strip() or answer.startswith(
+                "An error has occurred"
+            ):
+                record["scores"] = {
+                    "error": f"Answer generation failed: {answer!r}"
+                }
+                per_question.append(record)
+                continue
+
+            scores = evaluate_response_quality(
+                question, answer, contexts, reference=reference
+            )
+            record["scores"] = scores
+        except Exception as e:
+            logger.error(f"Batch evaluation failed for question {question!r}: {e}")
+            record["scores"] = {"error": f"Batch evaluation failed: {e}"}
+            per_question.append(record)
+            continue
+
+        per_question.append(record)
 
         for metric, val in scores.items():
             if metric != "error" and isinstance(val, (int, float)):
@@ -376,7 +549,135 @@ def evaluate_batch(
             "count": len(vals),
         }
 
-    return {"per_question": per_question, "aggregate": aggregate}
+    results: Dict[str, Any] = {
+        "metadata": {
+            "dataset": dataset_path,
+            "chroma_dir": chroma_dir,
+            "collection_name": collection_name,
+            "generation_model": model,
+            "n_results": n_results,
+            "mission_filter": mission_filter,
+            "questions": len(questions),
+            "generated_at": datetime.now().isoformat(),
+            "output_path": None,
+        },
+        "per_question": per_question,
+        "aggregate": aggregate,
+    }
+
+    if output_path:
+        try:
+            output_file = Path(output_path)
+            output_file.parent.mkdir(parents=True, exist_ok=True)
+            results["metadata"]["output_path"] = str(output_file.resolve())
+            with open(output_file, "w", encoding="utf-8") as f:
+                json.dump(results, f, indent=2, ensure_ascii=False)
+            logger.info(
+                f"Batch evaluation results saved to {output_file.resolve()}"
+            )
+        except OSError as e:
+            logger.error(f"Could not save batch evaluation results: {e}")
+            results["save_error"] = str(e)
+
+    return results
+
+
+def main(argv: Optional[List[str]] = None) -> int:
+    """Command-line entry point for headless batch evaluation.
+
+    Usage::
+
+        python ragas_evaluator.py --dataset data_text/evaluation_dataset.txt \
+            --chroma-dir ./chroma_db --collection-name nasa_space_missions
+
+    The OpenAI key is read from ``--openai-key`` or the environment.  Results
+    are printed to the console and written to ``--output`` (JSON by default).
+    """
+    parser = argparse.ArgumentParser(
+        description="Run retrieval + generation + RAGAS evaluation over a dataset"
+    )
+    parser.add_argument(
+        "--dataset",
+        default="data_text/evaluation_dataset.txt",
+        help="Question dataset (Q:/A:/Category: text file or JSON)",
+    )
+    parser.add_argument(
+        "--chroma-dir", default=DEFAULT_CHROMA_DIR, help="ChromaDB directory"
+    )
+    parser.add_argument(
+        "--collection-name",
+        default=DEFAULT_COLLECTION_NAME,
+        help="ChromaDB collection name",
+    )
+    parser.add_argument(
+        "--openai-key",
+        default=None,
+        help="OpenAI API key (defaults to OPENAI_API_KEY / CHROMA_OPENAI_API_KEY)",
+    )
+    parser.add_argument(
+        "--model",
+        default=DEFAULT_GENERATION_MODEL,
+        help="Chat model for answer generation",
+    )
+    parser.add_argument(
+        "--n-results", type=int, default=3, help="Chunks retrieved per question"
+    )
+    parser.add_argument(
+        "--mission-filter",
+        default=None,
+        help="Restrict retrieval to a mission (e.g. apollo_13)",
+    )
+    parser.add_argument(
+        "--output",
+        default=DEFAULT_RESULTS_PATH,
+        help="JSON results path (pass an empty string to disable saving)",
+    )
+    args = parser.parse_args(argv)
+
+    results = evaluate_batch(
+        args.dataset,
+        chroma_dir=args.chroma_dir,
+        collection_name=args.collection_name,
+        openai_api_key=args.openai_key,
+        model=args.model,
+        n_results=args.n_results,
+        mission_filter=args.mission_filter,
+        output_path=args.output or None,
+    )
+
+    if "error" in results and "per_question" not in results:
+        print(f"ERROR: {results['error']}")
+        return 1
+
+    print("=" * 80)
+    print("BATCH EVALUATION RESULTS")
+    print("=" * 80)
+    for index, record in enumerate(results["per_question"], start=1):
+        print(f"\n[{index}] {record['question']}")
+        print(f"    reference : {record['reference'][:160]}")
+        print(f"    answer    : {record['generated_answer'][:160]}")
+        print(
+            f"    evidence  : {len(record['retrieved_contexts'])} excerpts, "
+            f"{len(record['retrieved_sources'])} sources"
+        )
+        for source in record["retrieved_sources"][:3]:
+            print(
+                f"      - {source['id']} "
+                f"({source['mission']} | {source['document_category']})"
+            )
+        print(f"    scores    : {record['scores']}")
+
+    print("\n" + "=" * 80)
+    print("AGGREGATE")
+    print("=" * 80)
+    for metric, statistics in results["aggregate"].items():
+        print(f"{metric}: {statistics}")
+
+    saved_path = results.get("metadata", {}).get("output_path")
+    if saved_path:
+        print(f"\nSaved JSON: {saved_path}")
+
+    return 0
 
 
 def _load_dataset(path: str) -> List[Dict[str, Any]]:
@@ -445,3 +746,7 @@ def _load_dataset(path: str) -> List[Dict[str, Any]]:
         questions.append(current)
 
     return questions
+
+
+if __name__ == "__main__":
+    sys.exit(main())

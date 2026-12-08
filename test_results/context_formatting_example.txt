@@ -1,0 +1,137 @@
+﻿# Context-construction evidence - reviewer finding 3 (excerpt/metadata pairing)
+# Generated: 2026-12-08
+#
+# Part 1 uses a synthetic Chroma-shaped response that contains nested lists
+# and one duplicated snippet; Part 2 runs the same code path against the real
+# reopened collection.
+
+2026-12-08 11:42:12,773 - INFO - Reopened collection 'nasa_space_missions' at '.\chroma_db' using embedding model 'text-embedding-3-small'
+2026-12-08 11:42:13,530 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/embeddings "HTTP/1.1 200 OK"
+
+================================================================================
+SYNTHETIC RESULT (nested lists + duplicate)
+================================================================================
+raw documents   : 4 (metadata entries: 4)
+retained excerpts: 3
+
+formatted context:
+=== Retrieved Context ===
+
+--- Source 1: Apollo 11 | Command Module | a11transscript_cm_textract_full_text ---
+Apollo 11 launched on July 16, 1969, from Launch Complex 39A at Kennedy Space Center.
+--- Source 2: Apollo 13 | Technical | AS13_TEC_textract_full_text ---
+Apollo 13 suffered an oxygen tank explosion on April 13, 1970, roughly 56 hours into the mission.
+--- Source 3: Challenger | Mission Audio | 109-AAG_STS-51L_Mission_Audio_transcript ---
+The STS-51L Challenger launch took place on January 28, 1986.
+
+source headers  : 3 (unique sources: 3)
+  [PASS] every excerpt reached the context with its source header
+  [PASS] duplicate snippets were deduplicated
+  [PASS] documents and metadata stayed aligned
+
+================================================================================
+REAL CHROMADB QUERY RESULT
+================================================================================
+raw documents   : 5 (metadata entries: 5)
+retained excerpts: 5
+
+formatted context:
+=== Retrieved Context ===
+
+--- Source 1: Apollo 13 | Public Affairs Officer | AS13_PAO_textract_full_text ---
+o
+trouble shoot with Apollo 13 crew, closely watching oxygen
+quantities and pressures in the command module. Isolating
+the search tank leaves oxygen for entry if this should become
+necessary. Also, if necessary, the 13 crew could open a
+tunnel and use oxygen from the lunar module.
+CAPCOM
+Apollo 13, how do you read.
+CAP COM Okay, 13, this is HOuston. It appears that
+we are losing 02 flow -
+END OF TAPE
+
+--- PAGE 242 ---
+APOLLO 13 MISSION COMMENTARY 4-13-70 CST 10:10P GET 56:57:00 175/1
+CAP COM Okay 13, this is Houston. It appears
+to us that you're loosing 02 flow through fuel cell three.
+So we want you to close the react valve on fuel cell three.
+It looks like fuel cell 1 and 2 are trying to hold up okay.
+You copy?
+--- Source 2: Apollo 13 | Public Affairs Officer | AS13_PAO_textract_full_text ---
+his is Apollo Control, Houston,
+139 hours 42 minutes now into the flight. Apollo 13 is
+presently 25 227 nautical miles out from Earth, traveling at
+a velocity of about 12 307 feet per second. As you heard the
+earlier discussion, Jack Swigert having some difficulty seeing
+stars through the command module optics. These sightings are
+used as a reference in platform alinement - that's the computer
+platform. The problem is caused by sunlight reflecting off
+the surface of the lunar module and this reflection getting
+into the optics and washing out the view of the stars. If
+Command Module Pilot Swigert is unsuccessful in his star
+sighting efforts, Jim Lovell will maneuver with the lunar
+module to give him the opportunity to sight off the Sun and
+Moon.
+--- Source 3: Apollo 13 | Public Affairs Officer | AS13_PAO_textract_full_text ---
+this time, is involved with that sort
+of thing. As well as what procedures to be followed as far
+as jettisoning the LM and service modules all of these things
+being considered and discussed. At the present time Apollo 13
+is 139 164 nautical miles from the earth travelling at a
+speed of 4745 feet per second. Also like to clarify again
+the situation with respect to the super critical helium tank
+and the burst disk which ruptured at about 180 hours when
+the pressure got up to some 1937 pounds per square inch. This
+burst disk is in the tank for the express purpose of keeping
+
+--- PAGE 670 ---
+APOLLO 13 MISSION COMMENTARY 4-16-70 CST 3:19A GET 110:06:00 474/2
+PAO
+pressure from going above levels which
+the tank can withstand.
+--- Source 4: Apollo 13 | Public Affairs Officer | AS13_PAO_textract_full_text ---
+3 hours, 51 minutes, EECOM
+reports the cabin pressures have leveled off now reading
+4.7 4.8. We now show Apollo 13 at 174 160 nautical miles
+away and going at a speed of 3338 feet per second. This is
+Apollo Control, Houston.
+END OF TAPE
+
+--- PAGE 216 ---
+APOLLO 13 MISSION COMMENTARY 4-13-70 CST 7:06 GET 53:53:00 160/1
+SC
+Okay, Houston, the waste water dump and
+fuel cell purge are complete.
+CAPCOM
+Houston, roger.
+PAO
+This is Apollo Control, Houston, at
+53 hours 55 minutes. That was Back-up Commander for Apollo 13,
+John Young, returning that call from the spacecraft. Capsule
+communicator Vance Brand has left his console for a brief
+period of time to attend a meeting on the LM activation
+procedures and the monitoring of the super critical helium
+tank readings.
+--- Source 5: Apollo 13 | Public Affairs Officer | AS13_PAO_textract_full_text ---
+f Apollo 13, we
+should be reacquiring radio contact with the spacecraft
+through Honeysuckle Creek momentarily. Recapping briefly the
+situation during launch. We had a normal first stage burn.
+The second staging ignition was normal up through 5 minutes
+and 30 seconds at which time the inboard engine, engine no 5
+shut down early. The center engine had been sceheduled to
+shut down at about 7 minutes 44 seconds ground elapsed time.
+The cutoff on the second stage was at about 9 minutes 48 seconds
+about 30 seconds early, and the total excess burn time on the
+third stage was about 10 seconds, Capsom Joe Kerwin has just
+put in a call to the crew. We've had acquissition of signal.
+We'll stand by for conversation with the spacecraft.
+CAP COM 13, Houston.
+
+source headers  : 5 (unique sources: 1)
+  [PASS] every excerpt reached the context with its source header
+  [PASS] duplicate snippets were deduplicated
+  [PASS] documents and metadata stayed aligned
+
+RESULT: PASS

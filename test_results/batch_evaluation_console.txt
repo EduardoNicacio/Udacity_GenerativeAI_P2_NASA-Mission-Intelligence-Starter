@@ -1,0 +1,246 @@
+﻿# Batch-evaluation evidence - reviewer finding 4 (evaluation runs the real pipeline)
+# Generated: 2026-12-08
+#
+# Collection built by the fresh-checkout ingestion (see fresh_startup_ingestion.log).
+# For every question the run retrieves evidence, builds the source-attributed
+# context, generates an answer with the LLM, and scores THAT answer with RAGAS.
+# The dataset A: line is only a reference for BLEU/ROUGE.
+#
+# Command:
+#   python ragas_evaluator.py --dataset data_text/evaluation_dataset.txt \
+#       --chroma-dir ./chroma_db --collection-name nasa_space_missions \
+#       --model gpt-4o-mini --n-results 3 \
+#       --output test_results/batch_evaluation_results.json
+
+C:\Users\EDUARD~1.NIC\AppData\Local\Temp\nasa_fresh_checkout\ragas_evaluator.py:86: DeprecationWarning: Importing Faithfulness from 'ragas.metrics' is deprecated and will be removed in v1.0. Please use 'ragas.metrics.collections' instead. Example: from ragas.metrics.collections import Faithfulness
+  from ragas.metrics import (
+C:\Users\EDUARD~1.NIC\AppData\Local\Temp\nasa_fresh_checkout\ragas_evaluator.py:86: DeprecationWarning: Importing ResponseRelevancy from 'ragas.metrics' is deprecated and will be removed in v1.0. Please use 'ragas.metrics.collections' instead. Example: from ragas.metrics.collections import AnswerRelevancy
+  from ragas.metrics import (
+C:\Users\EDUARD~1.NIC\AppData\Local\Temp\nasa_fresh_checkout\ragas_evaluator.py:86: DeprecationWarning: Importing BleuScore from 'ragas.metrics' is deprecated and will be removed in v1.0. Please use 'ragas.metrics.collections' instead. Example: from ragas.metrics.collections import BleuScore
+  from ragas.metrics import (
+C:\Users\EDUARD~1.NIC\AppData\Local\Temp\nasa_fresh_checkout\ragas_evaluator.py:86: DeprecationWarning: Importing RougeScore from 'ragas.metrics' is deprecated and will be removed in v1.0. Please use 'ragas.metrics.collections' instead. Example: from ragas.metrics.collections import RougeScore
+  from ragas.metrics import (
+2026-12-08 11:47:31,816 - INFO - Reopened collection 'nasa_space_missions' at '.\chroma_db' using embedding model 'text-embedding-3-small'
+2026-12-08 11:47:32,551 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 11:47:32,751 - INFO - Sending request to OpenAI with model: gpt-4o-mini
+2026-12-08 11:47:35,918 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 11:47:35,922 - INFO - Received response from OpenAI for model: gpt-4o-mini
+2026-12-08 11:47:35,922 - INFO - langchain-openai detected system proxy configuration and no explicit `http_socket_options` / `http_client` / `http_async_client` / `openai_proxy`; skipping the custom `httpx` transport so httpx's env-proxy auto-detection applies. Pass `http_socket_options=[...]` to opt back into kernel-level TCP keepalive tuning on top of the env proxy.
+C:\Users\EDUARD~1.NIC\AppData\Local\Temp\nasa_fresh_checkout\ragas_evaluator.py:269: DeprecationWarning: LangchainLLMWrapper is deprecated and will be removed in a future version. Use llm_factory instead: from openai import OpenAI; from ragas.llms import llm_factory; llm = llm_factory('gpt-4o-mini', client=OpenAI(api_key='...'))
+  evaluator_llm = LangchainLLMWrapper(  # type: ignore
+C:\Users\EDUARD~1.NIC\AppData\Local\Temp\nasa_fresh_checkout\ragas_evaluator.py:280: DeprecationWarning: LangchainEmbeddingsWrapper is deprecated and will be removed in a future version. Use the modern embedding providers instead: embedding_factory('openai', model='text-embedding-3-small', client=openai_client) or from ragas.embeddings import OpenAIEmbeddings, GoogleEmbeddings, HuggingFaceEmbeddings
+  evaluator_embeddings = LangchainEmbeddingsWrapper(  # type: ignore
+2026-12-08 11:47:39,329 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 11:47:40,676 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 11:47:41,559 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 11:47:47,115 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 11:47:57,576 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 11:47:59,633 - INFO - Using default tokenizer.
+2026-12-08 11:48:00,292 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 11:48:00,321 - INFO - Sending request to OpenAI with model: gpt-4o-mini
+2026-12-08 11:48:04,369 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 11:48:04,370 - INFO - Received response from OpenAI for model: gpt-4o-mini
+C:\Users\EDUARD~1.NIC\AppData\Local\Temp\nasa_fresh_checkout\ragas_evaluator.py:269: DeprecationWarning: LangchainLLMWrapper is deprecated and will be removed in a future version. Use llm_factory instead: from openai import OpenAI; from ragas.llms import llm_factory; llm = llm_factory('gpt-4o-mini', client=OpenAI(api_key='...'))
+  evaluator_llm = LangchainLLMWrapper(  # type: ignore
+C:\Users\EDUARD~1.NIC\AppData\Local\Temp\nasa_fresh_checkout\ragas_evaluator.py:280: DeprecationWarning: LangchainEmbeddingsWrapper is deprecated and will be removed in a future version. Use the modern embedding providers instead: embedding_factory('openai', model='text-embedding-3-small', client=openai_client) or from ragas.embeddings import OpenAIEmbeddings, GoogleEmbeddings, HuggingFaceEmbeddings
+  evaluator_embeddings = LangchainEmbeddingsWrapper(  # type: ignore
+2026-12-08 11:48:06,167 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 11:48:07,548 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 11:48:08,482 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 11:48:12,843 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 11:48:23,464 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 11:48:24,115 - INFO - Using default tokenizer.
+2026-12-08 11:48:24,775 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 11:48:24,799 - INFO - Sending request to OpenAI with model: gpt-4o-mini
+2026-12-08 11:48:29,991 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 11:48:29,992 - INFO - Received response from OpenAI for model: gpt-4o-mini
+2026-12-08 11:48:34,031 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 11:48:35,365 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 11:48:36,261 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 11:48:43,007 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 11:48:58,733 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 11:48:59,712 - INFO - Using default tokenizer.
+2026-12-08 11:49:00,664 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 11:49:00,692 - INFO - Sending request to OpenAI with model: gpt-4o-mini
+2026-12-08 11:49:03,859 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 11:49:03,860 - INFO - Received response from OpenAI for model: gpt-4o-mini
+2026-12-08 11:49:07,667 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 11:49:09,030 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 11:49:09,953 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 11:49:14,382 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 11:49:23,842 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 11:49:24,542 - INFO - Using default tokenizer.
+2026-12-08 11:49:25,311 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 11:49:25,338 - INFO - Sending request to OpenAI with model: gpt-4o-mini
+2026-12-08 11:49:30,468 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 11:49:30,469 - INFO - Received response from OpenAI for model: gpt-4o-mini
+2026-12-08 11:49:32,084 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 11:49:33,357 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 11:49:34,236 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 11:49:41,223 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 11:49:59,849 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 11:50:00,571 - INFO - Using default tokenizer.
+2026-12-08 11:50:01,267 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 11:50:01,298 - INFO - Sending request to OpenAI with model: gpt-4o-mini
+2026-12-08 11:50:03,659 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 11:50:03,660 - INFO - Received response from OpenAI for model: gpt-4o-mini
+2026-12-08 11:50:05,154 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 11:50:06,764 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 11:50:07,673 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 11:50:11,388 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 11:50:17,894 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 11:50:18,546 - INFO - Using default tokenizer.
+2026-12-08 11:50:19,198 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 11:50:19,223 - INFO - Sending request to OpenAI with model: gpt-4o-mini
+2026-12-08 11:50:22,495 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 11:50:22,496 - INFO - Received response from OpenAI for model: gpt-4o-mini
+2026-12-08 11:50:24,029 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 11:50:25,357 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 11:50:26,259 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 11:50:32,808 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 11:50:46,062 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 11:50:46,746 - INFO - Using default tokenizer.
+2026-12-08 11:50:47,463 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 11:50:47,490 - INFO - Sending request to OpenAI with model: gpt-4o-mini
+2026-12-08 11:50:55,072 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 11:50:55,073 - INFO - Received response from OpenAI for model: gpt-4o-mini
+2026-12-08 11:50:56,779 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 11:50:58,085 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 11:50:59,007 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 11:51:07,319 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 11:51:25,723 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 11:51:26,518 - INFO - Using default tokenizer.
+2026-12-08 11:51:27,237 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 11:51:27,270 - INFO - Sending request to OpenAI with model: gpt-4o-mini
+2026-12-08 11:51:30,840 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 11:51:30,841 - INFO - Received response from OpenAI for model: gpt-4o-mini
+2026-12-08 11:51:32,414 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 11:51:33,735 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 11:51:34,667 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 11:51:40,927 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 11:51:54,747 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 11:51:56,845 - INFO - Using default tokenizer.
+2026-12-08 11:51:57,593 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 11:51:57,626 - INFO - Sending request to OpenAI with model: gpt-4o-mini
+2026-12-08 11:52:02,825 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 11:52:02,826 - INFO - Received response from OpenAI for model: gpt-4o-mini
+2026-12-08 11:52:05,069 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 11:52:06,496 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 11:52:07,444 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 11:52:14,652 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 11:52:30,388 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 11:52:31,069 - INFO - Using default tokenizer.
+2026-12-08 11:52:31,074 - INFO - Batch evaluation results saved to C:\udacity\GenerativeAI\Udacity_GenerativeAI_P2_NASA-Mission-Intelligence-Starter\test_results\batch_evaluation_results.json
+================================================================================
+BATCH EVALUATION RESULTS
+================================================================================
+
+[1] Who were the crew members aboard the Space Shuttle Challenger on mission STS-51L?
+    reference : The STS-51L crew comprised seven highly trained individuals: Commander Francis R. Scobee, Pilot Michael J. Smith, Mission Specialists Judith A. Resnik, Ellison 
+    answer    : The crew members aboard the Space Shuttle Challenger for mission STS-51L were:
+
+1. Francis Dick Scobee - Commander
+2. Michael J. Smith - Pilot
+3. Judy Resnik - 
+    evidence  : 3 excerpts, 3 sources
+      - challenger_108-AAG_STS-51L_Mission_Audio_transcript_chunk_0038 (challenger | mission_audio)
+      - challenger_108-AAG_STS-51L_Mission_Audio_transcript_chunk_0222 (challenger | mission_audio)
+      - challenger_107-AAG_STS-51L_Mission_Audio_transcript_chunk_0000 (challenger | mission_audio)
+    scores    : {'response_relevancy': 0.9973439258312732, 'faithfulness': 1.0, 'bleu_score': 0.042465493726565724, 'rouge_score': 0.27672955974842767}
+
+[2] What problems did the Apollo 13 crew encounter during their mission?
+    reference : Apollo 13 suffered a critical failure on April 13, 1970, approximately 56 hours into the mission, when an oxygen tank explosion in the Service Module compromise
+    answer    : During the Apollo 13 mission, the crew encountered significant problems primarily related to the loss of oxygen flow and issues with the fuel cells. Specificall
+    evidence  : 3 excerpts, 3 sources
+      - apollo_13_AS13_PAO_textract_full_text_chunk_0636 (apollo_13 | public_affairs_officer)
+      - apollo_13_AS13_PAO_textract_full_text_chunk_0536 (apollo_13 | public_affairs_officer)
+      - apollo_13_AS13_PAO_textract_full_text_chunk_0446 (apollo_13 | public_affairs_officer)
+    scores    : {'response_relevancy': 0.9712034181314196, 'faithfulness': 0.6666666666666666, 'bleu_score': 0.05486024359355534, 'rouge_score': 0.13382899628252787}
+
+[3] How did the Apollo 13 crew manage their return to Earth after the oxygen tank explosion?
+    reference : Following the oxygen tank rupture, the Apollo 13 crew transitioned to the Lunar Module Aquarius, which served as a critical backup system. They executed a free-
+    answer    : The Apollo 13 crew managed their return to Earth after the oxygen tank explosion through a series of critical maneuvers and resource management strategies. Foll
+    evidence  : 3 excerpts, 3 sources
+      - apollo_13_AS13_PAO_textract_full_text_chunk_0636 (apollo_13 | public_affairs_officer)
+      - apollo_13_AS13_PAO_textract_full_text_chunk_0842 (apollo_13 | public_affairs_officer)
+      - apollo_13_AS13_PAO_textract_full_text_chunk_0018 (apollo_13 | public_affairs_officer)
+    scores    : {'response_relevancy': 1.0000000000000002, 'faithfulness': 0.625, 'bleu_score': 0.11191021613657742, 'rouge_score': 0.12658227848101264}
+
+[4] What was the significance of Neil Armstrong's first words upon stepping onto the lunar surface during Apollo 11?
+    reference : Neil A. Armstrong's statement, "That's one small step for [a] man, one giant leap for mankind," delivered upon setting foot on the Moon on July 20, 1969, remain
+    answer    : Neil Armstrong's first words upon stepping onto the lunar surface during the Apollo 11 mission were, "That's one small step for [a] man, one giant leap for mank
+    evidence  : 3 excerpts, 3 sources
+      - apollo_11_NASA_NTRS_Archive_19710015566_textract_full_text_chunk_0001 (apollo_11 | nasa_archive)
+      - apollo_11_a11transcript_pao_textract_full_text_chunk_1911 (apollo_11 | public_affairs_officer)
+      - apollo_11_NASA_NTRS_Archive_19710015566_textract_full_text_chunk_0013 (apollo_11 | nasa_archive)
+    scores    : {'response_relevancy': 0.9457296800177403, 'faithfulness': 0.75, 'bleu_score': 0.2602364289395621, 'rouge_score': 0.2531645569620253}
+
+[5] What were the key findings of the Rogers Commission report following the Challenger disaster?
+    reference : The Rogers Commission identified critical factors contributing to the Challenger accident, including the failure of the Solid Rocket Booster O-ring due to low t
+    answer    : The key findings of the Rogers Commission report following the Challenger disaster included:
+
+1. **O-Ring Failure**: The primary cause of the Challenger disaste
+    evidence  : 3 excerpts, 3 sources
+      - challenger_109-AAG_STS-51L_Mission_Audio_transcript_chunk_0014 (challenger | mission_audio)
+      - challenger_108-AAG_STS-51L_Mission_Audio_transcript_chunk_0222 (challenger | mission_audio)
+      - challenger_108-AAG_STS-51L_Mission_Audio_transcript_chunk_0221 (challenger | mission_audio)
+    scores    : {'response_relevancy': 0.9999998889938554, 'faithfulness': 0.0, 'bleu_score': 0.07009378515928603, 'rouge_score': 0.17142857142857146}
+
+[6] What was the primary objective of the Apollo 11 mission?
+    reference : Apollo 11's primary objective was to achieve the first crewed lunar landing and return safely to Earth. On July 20, 1969, astronauts Neil A. Armstrong and Edwin
+    answer    : The primary objective of the Apollo 11 mission was to perform a manned lunar landing and return safely to Earth. This objective was outlined in the NASA Headqua
+    evidence  : 3 excerpts, 3 sources
+      - apollo_11_NASA_NTRS_Archive_19710015566_textract_full_text_chunk_0777 (apollo_11 | nasa_archive)
+      - apollo_11_NASA_NTRS_Archive_19710015566_textract_full_text_chunk_0778 (apollo_11 | nasa_archive)
+      - apollo_11_NASA_NTRS_Archive_19710015566_textract_full_text_chunk_0023 (apollo_11 | nasa_archive)
+    scores    : {'response_relevancy': 0.9999996630641729, 'faithfulness': 1.0, 'bleu_score': 0.37255101316096373, 'rouge_score': 0.28776978417266186}
+
+[7] What role did the Public Affairs Officer play during the Apollo missions?
+    reference : The Public Affairs Officer (PAO) served as the primary communicator during Apollo missions, providing real-time, accurate, and accessible updates to the public 
+    answer    : The Public Affairs Officer (PAO) during the Apollo missions served as a key communicator between the mission control and the public, providing updates and comme
+    evidence  : 3 excerpts, 3 sources
+      - apollo_11_a11transcript_pao_textract_full_text_chunk_0977 (apollo_11 | public_affairs_officer)
+      - apollo_11_a11transcript_pao_textract_full_text_chunk_0387 (apollo_11 | public_affairs_officer)
+      - apollo_11_a11transcript_pao_textract_full_text_chunk_0483 (apollo_11 | public_affairs_officer)
+    scores    : {'response_relevancy': 0.9863960135216717, 'faithfulness': 0.6, 'bleu_score': 0.27967313420783546, 'rouge_score': 0.213953488372093}
+
+[8] How did the Apollo 13 mission contribute to improvements in NASA's safety protocols?
+    reference : Apollo 13 prompted significant advancements in NASA's safety protocols, including the redesign of oxygen tanks to enhance reliability, improved crew training fo
+    answer    : The Apollo 13 mission, which experienced a critical in-flight emergency due to an oxygen tank rupture, led to significant improvements in NASA's safety protocol
+    evidence  : 3 excerpts, 3 sources
+      - apollo_11_NASA_NTRS_Archive_19710015566_textract_full_text_chunk_0917 (apollo_11 | nasa_archive)
+      - apollo_13_AS13_PAO_textract_full_text_chunk_0018 (apollo_13 | public_affairs_officer)
+      - apollo_13_AS13_PAO_textract_full_text_chunk_1796 (apollo_13 | public_affairs_officer)
+    scores    : {'response_relevancy': 0.9189477112316387, 'faithfulness': 0.0, 'bleu_score': 0.1453171551194089, 'rouge_score': 0.19411764705882353}
+
+[9] What technical systems were used during the Apollo 11 launch countdown?
+    reference : The Apollo 11 launch countdown involved rigorous monitoring of critical systems, including the emergency detection system, guidance and navigation systems, prop
+    answer    : During the Apollo 11 launch countdown, several technical systems were utilized to ensure the mission's success. Key systems and processes included:
+
+1. **Automa
+    evidence  : 3 excerpts, 3 sources
+      - apollo_11_19900066485_textract_full_text_chunk_0115 (apollo_11 | evaluation_report)
+      - apollo_11_a11transcript_pao_textract_full_text_chunk_0049 (apollo_11 | public_affairs_officer)
+      - apollo_11_a11transcript_pao_textract_full_text_chunk_0022 (apollo_11 | public_affairs_officer)
+    scores    : {'response_relevancy': 0.9533836728828305, 'faithfulness': 1.0, 'bleu_score': 0.1285486554236781, 'rouge_score': 0.17699115044247787}
+
+[10] What was the timeline of events leading up to the Challenger launch on January 28, 1986?
+    reference : The STS-51L launch sequence experienced multiple delays due to weather and technical holds. Despite concerns about unusually low temperatures, the launch procee
+    answer    : The timeline of events leading up to the Challenger launch on January 28, 1986, includes the following key points:
+
+1. **Pre-launch Preparations**: Continuous r
+    evidence  : 3 excerpts, 3 sources
+      - challenger_109-AAG_STS-51L_Mission_Audio_transcript_chunk_0002 (challenger | mission_audio)
+      - challenger_108-AAG_STS-51L_Mission_Audio_transcript_chunk_0026 (challenger | mission_audio)
+      - challenger_108-AAG_STS-51L_Mission_Audio_transcript_chunk_0200 (challenger | mission_audio)
+    scores    : {'response_relevancy': 0.9456726172862729, 'faithfulness': 1.0, 'bleu_score': 0.2624310277292268, 'rouge_score': 0.14432989690721648}
+
+================================================================================
+AGGREGATE
+================================================================================
+response_relevancy: {'mean': 0.9718676590960875, 'min': 0.9189477112316387, 'max': 1.0000000000000002, 'count': 10}
+faithfulness: {'mean': 0.6641666666666667, 'min': 0.0, 'max': 1.0, 'count': 10}
+bleu_score: {'mean': 0.17280871531966596, 'min': 0.042465493726565724, 'max': 0.37255101316096373, 'count': 10}
+rouge_score: {'mean': 0.19788959298558378, 'min': 0.12658227848101264, 'max': 0.28776978417266186, 'count': 10}
+
+Saved JSON: C:\udacity\GenerativeAI\Udacity_GenerativeAI_P2_NASA-Mission-Intelligence-Starter\test_results\batch_evaluation_results.json

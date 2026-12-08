@@ -1,0 +1,304 @@
+﻿# Reopened-collection evidence - reviewer finding 2 (embedding function match) and finding 3 (context construction)
+# Generated: 2026-12-08
+#
+# The collection was built by a separate ingestion process (fresh checkout, see
+# fresh_startup_ingestion.log) and is reopened here with no in-memory state.
+# Both runs use the same OpenAI embedding model/endpoint as ingestion.
+
+2026-12-08 11:41:52,480 - INFO - Reopened collection 'nasa_space_missions' at '.\chroma_db' using embedding model 'text-embedding-3-small'
+2026-12-08 11:41:53,816 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/embeddings "HTTP/1.1 200 OK"
+================================================================================
+REOPENED COLLECTION RETRIEVAL DEMO
+================================================================================
+chroma_dir      : .\chroma_db
+collection_name : nasa_space_missions
+query           : What problems did the Apollo 13 crew encounter during their mission?
+n_results (top-k): 3
+mission_filter  : None
+collection count: 11942
+embedding fn    : OpenAIEmbeddingFunction(model_name='text-embedding-3-small')
+
+retrieved documents: 3
+  [1] id=apollo_13_AS13_PAO_textract_full_text_chunk_0636 mission=apollo_13 source=AS13_PAO_textract_full_text category=public_affairs_officer distance=0.37059396505355835
+      o
+trouble shoot with Apollo 13 crew, closely watching oxygen
+quantities and pressures in the command module. Isolating
+t...
+  [2] id=apollo_13_AS13_PAO_textract_full_text_chunk_0536 mission=apollo_13 source=AS13_PAO_textract_full_text category=public_affairs_officer distance=0.3958052396774292
+      the flight of Apollo 13. Our
+digital display presently shows the Apollo 13 spacecraft at
+an altitude of 170 752 nautical...
+  [3] id=apollo_13_AS13_PAO_textract_full_text_chunk_0446 mission=apollo_13 source=AS13_PAO_textract_full_text category=public_affairs_officer distance=0.39968132972717285
+      s fine. Apollo 13
+at this time is 137 250 nautical miles from earth, travelling
+at a speed of 4 219 feet per second. The...
+
+context built with 3 excerpt(s):
+=== Retrieved Context ===
+
+--- Source 1: Apollo 13 | Public Affairs Officer | AS13_PAO_textract_full_text ---
+o
+trouble shoot with Apollo 13 crew, closely watching oxygen
+quantities and pressures in the command module. Isolating
+the search tank leaves oxygen for entry if this should become
+necessary. Also, if necessary, the 13 crew could open a
+tunnel and use oxygen from the lunar module.
+CAPCOM
+Apollo 13, how do you read.
+CAP COM Okay, 13, this is HOuston. It appears that
+we are losing 02 flow -
+END OF TAPE
+
+--- PAGE 242 ---
+APOLLO 13 MISSION COMMENTARY 4-13-70 CST 10:10P GET 56:57:00 175/1
+CAP COM Okay 13, this is Houston. It appears
+to us that you're loosing 02 flow through fuel cell three.
+So we want you to close the react valve on fuel cell three.
+It looks like fuel cell 1 and 2 are trying to hold up okay.
+You copy?
+--- Source 2: Apollo 13 | Public Affairs Officer | AS13_PAO_textract_full_text ---
+the flight of Apollo 13. Our
+digital display presently shows the Apollo 13 spacecraft at
+an altitude of 170 752 nautical miles, continuing to slow
+down now at a speed of 3410 feet per second. A relatively
+quiet period here on the second shift that the White Flight
+Control Team has pulled at this point in time. Most of the
+flight controllers talking things over with their respective
+backrooms. We have not had contact with the crew for almost
+an hour. We'll stand by and continue to monitor at 52 hours,
+7 minutes into the flight. This is Apollo Control, Houston.
+CAP COM
+Apollo 13, Houston.
+SC
+Go ahead, Houston.
+CAP COM
+Jim, just an adivsory, expect a caution
+and warning on H2 tank 1 pretty quick. No problems, just
+warning.
+SC
+Okay.
+--- Source 3: Apollo 13 | Public Affairs Officer | AS13_PAO_textract_full_text ---
+s fine. Apollo 13
+at this time is 137 250 nautical miles from earth, travelling
+at a speed of 4 219 feet per second. The crew should be
+beginning their scheduled 10 hour rest period, shortly.
+That rest period is scheduled to begin at a ground elapsed
+time of 37 hours. They've completed all items in the flight
+plan necessary to beginning the sleep period. At 36 hours
+52 minutes, this is Apollo Control, Houston.
+CAPCOM Apollo 13, Houston. Were you
+trying to call?
+SC
+Go ahead, Houston.
+SC
+Houston. 13.
+CAP COM Apollo 13, Houston. We thought
+you were trying to call. Were you?
+SC
+I don't believe so unless we inadvertently
+hit the microphone button.
+SC
+Must have been some other guy trying
+to call, Jack.
+SC
+You trying to get the word to me,
+Jack.
+CAP COM Roger.
+
+OK: reopened collection returned compatible, source-attributed results.
+
+# ---------------------------------------------------------------------------
+# Same reopened collection, mission filter applied (apollo_13), top-k=7
+# ---------------------------------------------------------------------------
+
+2026-12-08 11:41:57,113 - INFO - Reopened collection 'nasa_space_missions' at '.\chroma_db' using embedding model 'text-embedding-3-small'
+2026-12-08 11:41:57,986 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/embeddings "HTTP/1.1 200 OK"
+================================================================================
+REOPENED COLLECTION RETRIEVAL DEMO
+================================================================================
+chroma_dir      : .\chroma_db
+collection_name : nasa_space_missions
+query           : What problems did the Apollo 13 crew encounter during their mission?
+n_results (top-k): 7
+mission_filter  : apollo_13
+collection count: 11942
+embedding fn    : OpenAIEmbeddingFunction(model_name='text-embedding-3-small')
+
+retrieved documents: 7
+  [1] id=apollo_13_AS13_PAO_textract_full_text_chunk_0636 mission=apollo_13 source=AS13_PAO_textract_full_text category=public_affairs_officer distance=0.37060046195983887
+      o
+trouble shoot with Apollo 13 crew, closely watching oxygen
+quantities and pressures in the command module. Isolating
+t...
+  [2] id=apollo_13_AS13_PAO_textract_full_text_chunk_0536 mission=apollo_13 source=AS13_PAO_textract_full_text category=public_affairs_officer distance=0.3958495259284973
+      the flight of Apollo 13. Our
+digital display presently shows the Apollo 13 spacecraft at
+an altitude of 170 752 nautical...
+  [3] id=apollo_13_AS13_PAO_textract_full_text_chunk_0446 mission=apollo_13 source=AS13_PAO_textract_full_text category=public_affairs_officer distance=0.3997277617454529
+      s fine. Apollo 13
+at this time is 137 250 nautical miles from earth, travelling
+at a speed of 4 219 feet per second. The...
+  [4] id=apollo_13_AS13_PAO_textract_full_text_chunk_1868 mission=apollo_13 source=AS13_PAO_textract_full_text category=public_affairs_officer distance=0.4010545611381531
+      12 minutes ground elapsed time.
+You heard Fred Haise report that Jim Lovell and Jack Swigert
+had gone into the Command M...
+  [5] id=apollo_13_AS13_PAO_textract_full_text_chunk_2427 mission=apollo_13 source=AS13_PAO_textract_full_text category=public_affairs_officer distance=0.4020107388496399
+      his is Apollo Control, Houston,
+139 hours 42 minutes now into the flight. Apollo 13 is
+presently 25 227 nautical miles o...
+  [6] id=apollo_13_AS13_PAO_textract_full_text_chunk_1928 mission=apollo_13 source=AS13_PAO_textract_full_text category=public_affairs_officer distance=0.40226614475250244
+      le cabin temp-
+erature hovering around 4.74, 4.78 pounds per square inch.
+Flight plan now showing rest period for the co...
+  [7] id=apollo_13_AS13_PAO_textract_full_text_chunk_0018 mission=apollo_13 source=AS13_PAO_textract_full_text category=public_affairs_officer distance=0.40317344665527344
+      swing arm back to the 12 degree
+or park position. Launch site recovery forces have called in
+at this point and have indi...
+
+context built with 7 excerpt(s):
+=== Retrieved Context ===
+
+--- Source 1: Apollo 13 | Public Affairs Officer | AS13_PAO_textract_full_text ---
+o
+trouble shoot with Apollo 13 crew, closely watching oxygen
+quantities and pressures in the command module. Isolating
+the search tank leaves oxygen for entry if this should become
+necessary. Also, if necessary, the 13 crew could open a
+tunnel and use oxygen from the lunar module.
+CAPCOM
+Apollo 13, how do you read.
+CAP COM Okay, 13, this is HOuston. It appears that
+we are losing 02 flow -
+END OF TAPE
+
+--- PAGE 242 ---
+APOLLO 13 MISSION COMMENTARY 4-13-70 CST 10:10P GET 56:57:00 175/1
+CAP COM Okay 13, this is Houston. It appears
+to us that you're loosing 02 flow through fuel cell three.
+So we want you to close the react valve on fuel cell three.
+It looks like fuel cell 1 and 2 are trying to hold up okay.
+You copy?
+--- Source 2: Apollo 13 | Public Affairs Officer | AS13_PAO_textract_full_text ---
+the flight of Apollo 13. Our
+digital display presently shows the Apollo 13 spacecraft at
+an altitude of 170 752 nautical miles, continuing to slow
+down now at a speed of 3410 feet per second. A relatively
+quiet period here on the second shift that the White Flight
+Control Team has pulled at this point in time. Most of the
+flight controllers talking things over with their respective
+backrooms. We have not had contact with the crew for almost
+an hour. We'll stand by and continue to monitor at 52 hours,
+7 minutes into the flight. This is Apollo Control, Houston.
+CAP COM
+Apollo 13, Houston.
+SC
+Go ahead, Houston.
+CAP COM
+Jim, just an adivsory, expect a caution
+and warning on H2 tank 1 pretty quick. No problems, just
+warning.
+SC
+Okay.
+--- Source 3: Apollo 13 | Public Affairs Officer | AS13_PAO_textract_full_text ---
+s fine. Apollo 13
+at this time is 137 250 nautical miles from earth, travelling
+at a speed of 4 219 feet per second. The crew should be
+beginning their scheduled 10 hour rest period, shortly.
+That rest period is scheduled to begin at a ground elapsed
+time of 37 hours. They've completed all items in the flight
+plan necessary to beginning the sleep period. At 36 hours
+52 minutes, this is Apollo Control, Houston.
+CAPCOM Apollo 13, Houston. Were you
+trying to call?
+SC
+Go ahead, Houston.
+SC
+Houston. 13.
+CAP COM Apollo 13, Houston. We thought
+you were trying to call. Were you?
+SC
+I don't believe so unless we inadvertently
+hit the microphone button.
+SC
+Must have been some other guy trying
+to call, Jack.
+SC
+You trying to get the word to me,
+Jack.
+CAP COM Roger.
+--- Source 4: Apollo 13 | Public Affairs Officer | AS13_PAO_textract_full_text ---
+12 minutes ground elapsed time.
+You heard Fred Haise report that Jim Lovell and Jack Swigert
+had gone into the Command Module to power up the Battery
+Charger and check on the readings there. When they came back
+down, Fred said they were rubbing their hands, and noted that
+it was a bit chilly in the Command Module. At the present
+time Apollo 13 is 133 158 nautical miles from Earth and the
+spacecraft velocity is up now to 4 891 feet per second. We're
+30 hours 20 minutes 50 seconds from reentry, and according to
+the revised flight plan at 112 hours the three crewmen should
+be getting something to eat and also you heard CAPCOM, Jack
+Lousma advise Jim Lovell that it appears to be about time
+for him to get a bit of rest.
+--- Source 5: Apollo 13 | Public Affairs Officer | AS13_PAO_textract_full_text ---
+his is Apollo Control, Houston,
+139 hours 42 minutes now into the flight. Apollo 13 is
+presently 25 227 nautical miles out from Earth, traveling at
+a velocity of about 12 307 feet per second. As you heard the
+earlier discussion, Jack Swigert having some difficulty seeing
+stars through the command module optics. These sightings are
+used as a reference in platform alinement - that's the computer
+platform. The problem is caused by sunlight reflecting off
+the surface of the lunar module and this reflection getting
+into the optics and washing out the view of the stars. If
+Command Module Pilot Swigert is unsuccessful in his star
+sighting efforts, Jim Lovell will maneuver with the lunar
+module to give him the opportunity to sight off the Sun and
+Moon.
+--- Source 6: Apollo 13 | Public Affairs Officer | AS13_PAO_textract_full_text ---
+le cabin temp-
+erature hovering around 4.74, 4.78 pounds per square inch.
+Flight plan now showing rest period for the command module
+pilot to begin at 116 hours, about an hour and a half ago. At
+3 pm in the main auditorium at the Manned Spacecraft Center,
+Neil Armstrong, commander of Apollo 11 will hold a press
+conference to discuss the various aspects of Apollo 13. And
+at 117 hours 32 minutes ground elapsed time, this is Apollo
+Control.
+SC
+Houston, Apollo 13.
+CAP COM
+Aquarius, Houston. Go ahead.
+SC
+Okay, Joe, we've just got a water warning light.
+CAP COM
+Okay, Roger that.
+END OF TAP
+E
+
+--- PAGE 726 ---
+APOLLO 13 MISSION COMMENTARY 4-16-70 CST 10:47A GET 117:34:45 517/1
+CAP COM
+Aquarius, Houston. Over.
+SC
+Go ahead.
+CAP COM
+Okay, Jim.
+--- Source 7: Apollo 13 | Public Affairs Officer | AS13_PAO_textract_full_text ---
+swing arm back to the 12 degree
+or park position. Launch site recovery forces have called in
+at this point and have indicated they are on station and ready to
+support the launch of Apollo 13. The prime crew inside the
+spacecraft at this time, left the Manned Spacecraft Operations
+Building at Kennedy Space Center at 11:07 AM EST this morning
+on their way out to the pad. They took the 8 mile trip in the
+transfer van, went up to the white room level where spacecraft
+commander Jim Lovell was the first one to board the spacecraft
+at 11:32 AM. He was followed by the lunar module pilot who
+moved in, Fred Haise moved into the right-hand seat at 11:32.
+The command module pilot stood by in the elevator with a suit
+technician, was the last one to come aboard.
+
+mission check: {'apollo_13'} (expected only 'apollo_13')
+
+OK: reopened collection returned compatible, source-attributed results.

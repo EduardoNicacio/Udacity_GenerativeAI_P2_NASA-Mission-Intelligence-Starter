@@ -6,6 +6,8 @@ LLM generation, and real-time RAGAS evaluation for NASA missions Q&A.
 """
 
 import logging
+from pathlib import Path
+
 import streamlit as st
 import os
 
@@ -44,14 +46,21 @@ st.set_page_config(
     },
 )
 
-# Configure logging
+# Configure logging.  The log directory is git-ignored, so it may be missing in
+# a fresh checkout; create it (or fall back to console logging) before building
+# the FileHandler so startup never fails on a missing folder.
+LOG_DIR = Path(__file__).resolve().parent / "logs"
+try:
+    LOG_DIR.mkdir(parents=True, exist_ok=True)
+    _log_handlers = [logging.FileHandler(LOG_DIR / "chat.log")]
+except OSError:
+    _log_handlers = []
+_log_handlers.append(logging.StreamHandler())
+
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s - %(levelname)s - %(message)s",
-    handlers=[
-        logging.FileHandler("logs/chat.log"),
-        logging.StreamHandler(),
-    ],
+    handlers=_log_handlers,
 )
 logger = logging.getLogger(__name__)
 
@@ -61,26 +70,13 @@ def process_documents(docs_result: Any) -> Tuple[str, List[str]]:
     Safely extracts documents from `docs_result` and returns:
         - A formatted context string (empty if no docs).
         - A list of document strings that can be safely consumed by downstream code.
+
+    ChromaDB returns nested lists (one per query), so the raw dictionary is
+    handled by :func:`rag_client.build_context`, which unpacks the first
+    query's documents/metadatas, pairs them, deduplicates snippets and returns
+    the exact excerpt strings that were formatted into the context.
     """
-    # Default values
-    context: str = ""
-    contexts_list: List[str] = []
-
-    # Ensure we have a dict with the expected keys
-    if isinstance(docs_result, dict):
-        documents = docs_result.get("documents")
-        metadatas = docs_result.get("metadatas", [])
-
-        if documents:
-            # Convert every document to string – guarantees List[str]
-            contexts_list = [str(doc) for doc in documents]
-
-            # `format_context` is assumed to accept a list of strings and the
-            # corresponding metadata list.
-            context = format_context(contexts_list, metadatas)
-
-    # If no docs were found, both `context` and `contexts_list` stay empty.
-    return context, contexts_list
+    return rag_client.build_context(docs_result)
 
 
 def discover_chroma_backends() -> Dict[str, Dict[str, str]]:
@@ -120,7 +116,9 @@ def discover_chroma_backends() -> Dict[str, Dict[str, str]]:
     return rag_client.discover_chroma_backends()
 
 
-def start_rag_system(chroma_dir: str, collection_name: str):
+def start_rag_system(
+    chroma_dir: str, collection_name: str, openai_api_key: Optional[str] = None
+):
     """
     Initialize a ChromaDB collection for retrieval.
 
@@ -133,6 +131,10 @@ def start_rag_system(chroma_dir: str, collection_name: str):
         Path to the directory containing the Chroma database files.
     collection_name : str
         Name of the collection within the Chroma database that holds the document embeddings.
+    openai_api_key : str, optional
+        Key used to attach the same OpenAI embedding function that the
+        ingestion pipeline used, so question embeddings match document
+        embeddings.  Falls back to OPENAI_API_KEY / CHROMA_OPENAI_API_KEY.
 
     Returns
     -------
@@ -148,7 +150,9 @@ def start_rag_system(chroma_dir: str, collection_name: str):
     * If ``success`` is ``False``, the UI should abort further processing and display ``error``.
     """
     try:
-        return rag_client.initialize_rag_system(chroma_dir, collection_name)
+        return rag_client.initialize_rag_system(
+            chroma_dir, collection_name, openai_api_key
+        )
     except Exception as e:
         return None, False, str(e)
 
@@ -233,7 +237,7 @@ def generate_response(
     user_message: str,
     context: str,
     conversation_history: List[Dict],
-    model: str = "gpt-3.5-turbo",
+    model: str = "gpt-4o-mini",
 ) -> str:
     """
     Generate an LLM response using OpenAI's API.
@@ -251,7 +255,7 @@ def generate_response(
         This is typically produced by :func:`format_context`.
     conversation_history : List[Dict]
         A list of previous chat messages in the form ``{"role": ..., "content": ...}`` that represents the dialogue context up to but excluding the current user message.
-    model : str, default="gpt-3.5-turbo"
+    model : str, default="gpt-4o-mini"
         Identifier of the OpenAI model to use for generation.
 
     Returns
@@ -452,7 +456,7 @@ def main():
         # Model selection
         model_choice = st.selectbox(
             "OpenAI Model",
-            options=["gpt-3.5-turbo", "gpt-4"],
+            options=["gpt-4o-mini", "gpt-4o", "gpt-4.1-mini"],
             help="Choose the OpenAI model for responses",
         )
 
@@ -474,15 +478,33 @@ def main():
         st.subheader("📊 Batch evaluation")
 
         if st.button("Run batch evaluation on dataset"):
-            with st.spinner("Running batch evaluation…"):
+            with st.spinner("Running retrieval, generation and evaluation…"):
                 results = ragas_evaluator.evaluate_batch(
-                    "data_text/evaluation_dataset.txt"
+                    "data_text/evaluation_dataset.txt",
+                    chroma_dir=selected_backend["directory"],
+                    collection_name=selected_backend["collection_name"],
+                    openai_api_key=openai_key,
+                    model=model_choice,
+                    n_results=num_docs,
+                    mission_filter=(
+                        None if mission_filter == "all" else mission_filter
+                    ),
                 )
-                if "error" in results:
+                if "error" in results and "per_question" not in results:
                     st.error(results["error"])
                 else:
-                    st.success("Batch evaluation completed.")
-                    st.json(results)  # or format nicely
+                    st.success(
+                        "Batch evaluation completed "
+                        "(retrieval → generation → metrics)."
+                    )
+                    st.caption(
+                        "Results saved to: "
+                        f"{results.get('metadata', {}).get('output_path', 'n/a')}"
+                    )
+                    st.markdown("**Aggregate metrics**")
+                    st.json(results.get("aggregate", {}))
+                    with st.expander("Per-question details"):
+                        st.json(results.get("per_question", []))
 
         st.divider()
 
@@ -517,7 +539,9 @@ def main():
     # Initialize RAG system
     with st.spinner("Initializing datasets..."):
         collection, success, error = start_rag_system(
-            selected_backend["directory"], selected_backend["collection_name"]
+            selected_backend["directory"],
+            selected_backend["collection_name"],
+            openai_key,
         )
 
     if not success:

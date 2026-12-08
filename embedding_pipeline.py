@@ -47,14 +47,23 @@ import argparse
 from chromadb.utils.embedding_functions import OpenAIEmbeddingFunction
 
 
-# Configure logging
+# Configure logging.  ``logs/`` is git-ignored, so a fresh checkout does not
+# contain it; create it (or fall back to console logging) before building the
+# FileHandler so the pipeline always starts in a clean environment.
+LOG_DIR = Path(__file__).resolve().parent / "logs"
+try:
+    LOG_DIR.mkdir(parents=True, exist_ok=True)
+    _log_handlers: List[logging.Handler] = [
+        logging.FileHandler(LOG_DIR / "embeddings.log")
+    ]
+except OSError:
+    _log_handlers = []
+_log_handlers.append(logging.StreamHandler())
+
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s - %(levelname)s - %(message)s",
-    handlers=[
-        logging.FileHandler("logs/embeddings.log"),
-        logging.StreamHandler(),
-    ],
+    handlers=_log_handlers,
 )
 logger = logging.getLogger(__name__)
 

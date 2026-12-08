@@ -70,3 +70,98 @@ Result: PASSED.
 streamlit run chat.py
 
 Result: PASSED.
+
+******************************
+
+Resubmission re-test (review fixes) - 2026-12-08
+
+Environment: Windows 11, Python 3.14, chromadb 1.5.9, ragas 0.4.4,
+openai 3.66.0, streamlit 1.68.0 (isolated .venv).
+
+1) Fresh checkout / logging startup (finding 1)
+
+   A copy of the working tree without logs/ and without chroma_db/ was created
+   in %TEMP%\nasa_fresh_checkout to simulate a clean checkout.
+
+   python embedding_pipeline.py --openai-key [KEY] --data-path ./data_text ^
+       --chroma-dir ./chroma_db --collection-name nasa_space_missions ^
+       --update-mode replace
+
+   Files processed: 12
+   Created chunks: 11942 (apollo_11 6496, apollo_13 4766, challenger 680)
+   Errors: 0
+   logs/ existed before startup: False -> created automatically (embeddings.log)
+
+   python embedding_pipeline.py --openai-key [KEY] --stats-only
+
+   total_documents: 11942
+   missions: {'apollo_11': 6496, 'apollo_13': 4766, 'challenger': 680}
+
+   Result: PASSED.
+   Evidence: test_results/fresh_startup_ingestion.log
+
+******************************
+
+2) Reopened collection / embedding compatibility (finding 2)
+
+   python scripts/demo_reopened_query.py --chroma-dir ./chroma_db ^
+       --collection-name nasa_space_missions --n-results 3
+
+   Reopened the persisted collection (count 11942) in a new process with
+   OpenAIEmbeddingFunction(model_name='text-embedding-3-small') pointing at
+   the same vocareum endpoint used during ingestion; 3/3 relevant chunks.
+
+   python scripts/demo_reopened_query.py --chroma-dir ./chroma_db ^
+       --collection-name nasa_space_missions --n-results 7 ^
+       --mission-filter apollo_13
+
+   mission check: {'apollo_13'} (expected only 'apollo_13')
+   OK: reopened collection returned compatible, source-attributed results.
+
+   Result: PASSED.
+   Evidence: test_results/reopened_collection_query.txt
+
+******************************
+
+3) Context construction (finding 3)
+
+   python scripts/demo_context_formatting.py --chroma-dir ./chroma_db ^
+       --collection-name nasa_space_missions --n-results 5 ^
+       --query "What problems did Apollo 13 encounter during the mission?"
+
+   Synthetic nested result with 4 documents (one duplicate):
+     retained excerpts: 3, source headers: 3
+     [PASS] every excerpt reached the context with its source header
+     [PASS] duplicate snippets were deduplicated
+     [PASS] documents and metadata stayed aligned
+
+   Real ChromaDB query: 5 excerpts, 5 matching source headers, all checks PASS.
+
+   Result: PASSED.
+   Evidence: test_results/context_formatting_example.txt
+
+******************************
+
+4) Batch evaluation runs the real pipeline (finding 4)
+
+   python ragas_evaluator.py --dataset data_text/evaluation_dataset.txt ^
+       --chroma-dir ./chroma_db --collection-name nasa_space_missions ^
+       --model gpt-4o-mini --n-results 3 ^
+       --output test_results/batch_evaluation_results.json
+
+   Every question: retrieval -> context -> LLM answer -> RAGAS scoring of the
+   generated answer; the dataset A: line is used only as a reference for
+   BLEU/ROUGE.
+
+   Per question: 10/10 generated answers, 3 retrieved contexts, 3 sources,
+   4 metric scores.
+
+   AGGREGATE
+   response_relevancy: mean 0.9719 (min 0.9189, max 1.0000, n=10)
+   faithfulness      : mean 0.6642 (min 0.0000, max 1.0000, n=10)
+   bleu_score        : mean 0.1728 (min 0.0425, max 0.3726, n=10)
+   rouge_score       : mean 0.1979 (min 0.1266, max 0.2878, n=10)
+
+   Result: PASSED.
+   Evidence: test_results/batch_evaluation_console.txt
+             test_results/batch_evaluation_results.json
