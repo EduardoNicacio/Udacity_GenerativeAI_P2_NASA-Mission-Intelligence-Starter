@@ -1,0 +1,104 @@
+﻿# Metric-error handling evidence - reviewer follow-up
+# Generated: 2026-12-08
+#
+# The evaluator LLM is deliberately pointed at an unavailable model so that
+# Response Relevancy and Faithfulness fail.  The run must report explicit
+# metric errors (no fake 0.0 scores): per-question score_errors, status,
+# aggregate error counts, and a non-zero CLI exit code.
+#
+# Command:
+#   set RAGAS_EVALUATOR_MODEL=unavailable-model
+#   python ragas_evaluator.py --dataset <2-question subset of
+#       data_text/evaluation_dataset.txt> --chroma-dir ./chroma_db \
+#       --collection-name nasa_space_missions --model gpt-4o-mini --n-results 3 \
+#       --output test_results/metric_error_handling.json
+
+C:\Users\EDUARD~1.NIC\AppData\Local\Temp\nasa_fresh_checkout\ragas_evaluator.py:86: DeprecationWarning: Importing Faithfulness from 'ragas.metrics' is deprecated and will be removed in v1.0. Please use 'ragas.metrics.collections' instead. Example: from ragas.metrics.collections import Faithfulness
+  from ragas.metrics import (
+C:\Users\EDUARD~1.NIC\AppData\Local\Temp\nasa_fresh_checkout\ragas_evaluator.py:86: DeprecationWarning: Importing ResponseRelevancy from 'ragas.metrics' is deprecated and will be removed in v1.0. Please use 'ragas.metrics.collections' instead. Example: from ragas.metrics.collections import AnswerRelevancy
+  from ragas.metrics import (
+C:\Users\EDUARD~1.NIC\AppData\Local\Temp\nasa_fresh_checkout\ragas_evaluator.py:86: DeprecationWarning: Importing BleuScore from 'ragas.metrics' is deprecated and will be removed in v1.0. Please use 'ragas.metrics.collections' instead. Example: from ragas.metrics.collections import BleuScore
+  from ragas.metrics import (
+C:\Users\EDUARD~1.NIC\AppData\Local\Temp\nasa_fresh_checkout\ragas_evaluator.py:86: DeprecationWarning: Importing RougeScore from 'ragas.metrics' is deprecated and will be removed in v1.0. Please use 'ragas.metrics.collections' instead. Example: from ragas.metrics.collections import RougeScore
+  from ragas.metrics import (
+2026-12-08 19:15:14,021 - INFO - Reopened collection 'nasa_space_missions' at '.\chroma_db' using embedding model 'text-embedding-3-small'
+2026-12-08 19:15:16,792 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 19:15:16,999 - INFO - Sending request to OpenAI with model: gpt-4o-mini
+2026-12-08 19:15:19,724 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 19:15:19,726 - INFO - Received response from OpenAI for model: gpt-4o-mini
+2026-12-08 19:15:19,727 - INFO - langchain-openai detected system proxy configuration and no explicit `http_socket_options` / `http_client` / `http_async_client` / `openai_proxy`; skipping the custom `httpx` transport so httpx's env-proxy auto-detection applies. Pass `http_socket_options=[...]` to opt back into kernel-level TCP keepalive tuning on top of the env proxy.
+C:\Users\EDUARD~1.NIC\AppData\Local\Temp\nasa_fresh_checkout\ragas_evaluator.py:298: DeprecationWarning: LangchainLLMWrapper is deprecated and will be removed in a future version. Use llm_factory instead: from openai import OpenAI; from ragas.llms import llm_factory; llm = llm_factory('gpt-4o-mini', client=OpenAI(api_key='...'))
+  evaluator_llm = LangchainLLMWrapper(  # type: ignore
+C:\Users\EDUARD~1.NIC\AppData\Local\Temp\nasa_fresh_checkout\ragas_evaluator.py:309: DeprecationWarning: LangchainEmbeddingsWrapper is deprecated and will be removed in a future version. Use the modern embedding providers instead: embedding_factory('openai', model='text-embedding-3-small', client=openai_client) or from ragas.embeddings import OpenAIEmbeddings, GoogleEmbeddings, HuggingFaceEmbeddings
+  evaluator_embeddings = LangchainEmbeddingsWrapper(  # type: ignore
+2026-12-08 19:15:21,475 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2026-12-08 19:15:21,476 - WARNING - Couldn't calculate the score for metric response_relevancy: Error code: 400 - Model 'unavailable-model' is not available for your organization. The model may not be configured or enabled. Please contact your administrator.
+2026-12-08 19:15:21,621 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2026-12-08 19:15:21,623 - WARNING - Couldn't calculate the score for metric faithfulness: Error code: 400 - Model 'unavailable-model' is not available for your organization. The model may not be configured or enabled. Please contact your administrator.
+2026-12-08 19:15:21,630 - INFO - Using default tokenizer.
+2026-12-08 19:15:22,135 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-08 19:15:22,162 - INFO - Sending request to OpenAI with model: gpt-4o-mini
+2026-12-08 19:15:25,599 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 19:15:25,600 - INFO - Received response from OpenAI for model: gpt-4o-mini
+C:\Users\EDUARD~1.NIC\AppData\Local\Temp\nasa_fresh_checkout\ragas_evaluator.py:298: DeprecationWarning: LangchainLLMWrapper is deprecated and will be removed in a future version. Use llm_factory instead: from openai import OpenAI; from ragas.llms import llm_factory; llm = llm_factory('gpt-4o-mini', client=OpenAI(api_key='...'))
+  evaluator_llm = LangchainLLMWrapper(  # type: ignore
+C:\Users\EDUARD~1.NIC\AppData\Local\Temp\nasa_fresh_checkout\ragas_evaluator.py:309: DeprecationWarning: LangchainEmbeddingsWrapper is deprecated and will be removed in a future version. Use the modern embedding providers instead: embedding_factory('openai', model='text-embedding-3-small', client=openai_client) or from ragas.embeddings import OpenAIEmbeddings, GoogleEmbeddings, HuggingFaceEmbeddings
+  evaluator_embeddings = LangchainEmbeddingsWrapper(  # type: ignore
+2026-12-08 19:15:25,907 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2026-12-08 19:15:25,909 - WARNING - Couldn't calculate the score for metric response_relevancy: Error code: 400 - Model 'unavailable-model' is not available for your organization. The model may not be configured or enabled. Please contact your administrator.
+2026-12-08 19:15:26,064 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2026-12-08 19:15:26,065 - WARNING - Couldn't calculate the score for metric faithfulness: Error code: 400 - Model 'unavailable-model' is not available for your organization. The model may not be configured or enabled. Please contact your administrator.
+2026-12-08 19:15:26,066 - INFO - Using default tokenizer.
+2026-12-08 19:15:26,069 - INFO - Batch evaluation results saved to C:\udacity\GenerativeAI\Udacity_GenerativeAI_P2_NASA-Mission-Intelligence-Starter\test_results\metric_error_handling.json
+================================================================================
+BATCH EVALUATION RESULTS
+================================================================================
+
+[1] Who were the crew members aboard the Space Shuttle Challenger on mission STS-51L?
+    status    : partial_metric_error
+    reference : The STS-51L crew comprised seven highly trained individuals: Commander Francis R. Scobee, Pilot Michael J. Smith, Mission Specialists Judith A. Resnik, Ellison 
+    answer    : The crew members aboard the Space Shuttle Challenger on mission STS-51L were:
+
+1. Francis Dick Scobee - Commander
+2. Michael J. Smith - Pilot
+3. Judy Resnick - 
+    evidence  : 3 excerpts, 3 sources
+      - challenger_108-AAG_STS-51L_Mission_Audio_transcript_chunk_0038 (challenger | mission_audio)
+      - challenger_108-AAG_STS-51L_Mission_Audio_transcript_chunk_0222 (challenger | mission_audio)
+      - challenger_107-AAG_STS-51L_Mission_Audio_transcript_chunk_0000 (challenger | mission_audio)
+    scores    : {'bleu_score': 0.04016138436407654, 'rouge_score': 0.24358974358974358}
+    metric ERR: response_relevancy: OpenAIInvalidRequestError: Error code: 400 - Model 'unavailable-model' is not available for your organization. The model may not be configured or enabled. Please contact your administrator.
+    metric ERR: faithfulness: OpenAIInvalidRequestError: Error code: 400 - Model 'unavailable-model' is not available for your organization. The model may not be configured or enabled. Please contact your administrator.
+
+[2] What problems did the Apollo 13 crew encounter during their mission?
+    status    : partial_metric_error
+    reference : Apollo 13 suffered a critical failure on April 13, 1970, when an oxygen tank explosion in the Service Module compromised the Command Module's power, oxygen, and
+    answer    : During the Apollo 13 mission, the crew encountered significant issues primarily related to the loss of oxygen flow and fuel cell functionality. Specifically, th
+    evidence  : 3 excerpts, 3 sources
+      - apollo_13_AS13_PAO_textract_full_text_chunk_0636 (apollo_13 | public_affairs_officer)
+      - apollo_13_AS13_PAO_textract_full_text_chunk_0536 (apollo_13 | public_affairs_officer)
+      - apollo_13_AS13_PAO_textract_full_text_chunk_0446 (apollo_13 | public_affairs_officer)
+    scores    : {'bleu_score': 0.03243372721926307, 'rouge_score': 0.10091743119266057}
+    metric ERR: response_relevancy: OpenAIInvalidRequestError: Error code: 400 - Model 'unavailable-model' is not available for your organization. The model may not be configured or enabled. Please contact your administrator.
+    metric ERR: faithfulness: OpenAIInvalidRequestError: Error code: 400 - Model 'unavailable-model' is not available for your organization. The model may not be configured or enabled. Please contact your administrator.
+
+================================================================================
+AGGREGATE (valid scores only; 'errors' counts failures)
+================================================================================
+bleu_score: {'mean': 0.03629755579166981, 'min': 0.03243372721926307, 'max': 0.04016138436407654, 'count': 2, 'errors': 0}
+faithfulness: {'mean': None, 'min': None, 'max': None, 'count': 0, 'errors': 2}
+response_relevancy: {'mean': None, 'min': None, 'max': None, 'count': 0, 'errors': 2}
+rouge_score: {'mean': 0.17225358739120208, 'min': 0.10091743119266057, 'max': 0.24358974358974358, 'count': 2, 'errors': 0}
+
+================================================================================
+EVALUATION SUMMARY
+================================================================================
+questions          : 2
+fully scored       : 0
+with metric errors : 2
+pipeline errors    : 0
+metric error counts: {'response_relevancy': 2, 'faithfulness': 2}
+
+Saved JSON: C:\udacity\GenerativeAI\Udacity_GenerativeAI_P2_NASA-Mission-Intelligence-Starter\test_results\metric_error_handling.json
+
+WARNING: some questions or metrics could not be evaluated; see status/score_errors above.

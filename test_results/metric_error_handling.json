@@ -1,0 +1,150 @@
+{
+  "metadata": {
+    "dataset": "C:\\Users\\EDUARD~1.NIC\\AppData\\Local\\Temp\\nasa_two_questions.txt",
+    "chroma_dir": ".\\chroma_db",
+    "collection_name": "nasa_space_missions",
+    "generation_model": "gpt-4o-mini",
+    "n_results": 3,
+    "mission_filter": null,
+    "questions": 2,
+    "generated_at": "2026-12-08T19:15:26.067907",
+    "output_path": "C:\\udacity\\GenerativeAI\\Udacity_GenerativeAI_P2_NASA-Mission-Intelligence-Starter\\test_results\\metric_error_handling.json"
+  },
+  "evaluation_summary": {
+    "questions": 2,
+    "scored": 0,
+    "with_metric_errors": 2,
+    "pipeline_errors": 0,
+    "metric_error_counts": {
+      "response_relevancy": 2,
+      "faithfulness": 2
+    },
+    "status_counts": {
+      "partial_metric_error": 2
+    }
+  },
+  "per_question": [
+    {
+      "question": "Who were the crew members aboard the Space Shuttle Challenger on mission STS-51L?",
+      "category": "Crew",
+      "reference": "The STS-51L crew comprised seven highly trained individuals: Commander Francis R. Scobee, Pilot Michael J. Smith, Mission Specialists Judith A. Resnik, Ellison S. Onizuka, and Ronald E. McNair, Payload Specialist Gregory B. Jarvis, and Educator Mission Specialist Sharon Christa McAuliffe.",
+      "generated_answer": "The crew members aboard the Space Shuttle Challenger on mission STS-51L were:\n\n1. Francis Dick Scobee - Commander\n2. Michael J. Smith - Pilot\n3. Judy Resnick - Mission Specialist\n4. Ellison Onizuka - Mission Specialist\n5. Ronald McNair - Mission Specialist\n6. Krista McAuliffe - Payload Specialist (Teacher in Space Participant)\n7. Greg Jarvis - Payload Specialist\n\nThis mission was notable for including Krista McAuliffe, who was the first private citizen to fly in space as part of NASA's spaceflight participation program. \n\nSources:\n- Source 1: Challenger | Mission Audio | 108-AAG_STS-51L_Mission_Audio_transcript\n- Source 2: Challenger | Mission Audio | 108-AAG_STS-51L_Mission_Audio_transcript\n- Source 3: Challenger | Mission Audio | 107-AAG_STS-51L_Mission_Audio_transcript",
+      "retrieved_contexts": [
+        "reg Jarvis all members of the uh 51 L crew\n\n[24:57] spk_2: And we're going to give it another shot today\n\n[25:01] spk_2: There they are\n\n[25:03] spk_2: The crew of Mission 51L\n\n[25:06] spk_2: Including teacher and space participant and the first private citizen to fly in space Krista McAuliffe\n\n[25:13] spk_2: The 10 member I crew and 6 member uh debris and red crew team has uh cleared the roadblocks set up to prevent people from entering the 3 mile blast danger area that surrounds the pad\n\n[25:27] spk_2: And they're now on their way into the pad The group is made up of engineers from several NASA field centers and contractor organizations They'll go first to the zero level of the shuttle's transportable launch platform to inspect the tanks aft dome and the s",
+        "ing\n\n[158:25] spk_4: These searches have not revealed any evidence that the crew of Challenger survived\n\n[158:32] spk_4: The dedicated crew members of Challenger\n\n[158:35] spk_4: Our commander Francis Dick Scobie\n\n[158:40] spk_4: Pilot Michael J Smith\n\n[158:43] spk_4: Mission specialist Doctor Judy Resnick\n\n[158:48] spk_4: Ellison Onazuka and Doctor Ronald McNair\n\n[158:53] spk_4: And payload specialists on board were Kristen McAuliffe\n\n[158:57] spk_4: And Greg Jarvis\n\n[159:00] spk_4: All early indications in the launch control center the Kennedy Space Center have indicated that the launch was normal\n\n[159:08] spk_4: Up to approximately 11\n\n[159:11] spk_4: 40 a.m.",
+        "CHALLENGER STS-51L MISSION AUDIO TRANSCRIPT\nAudio File: 107-AAG_STS-51L_Mission_Audio\nTranscription Date: 2025-07-13T12:33:40.358878\n================================================================================\n\nSPEAKER-SEGMENTED TRANSCRIPT:\n----------------------------------------\n\n[28:09] spk_0: Good morning This is shuttle launch control at T minus 3 hours and holding We're about 4.5 hours away from the opening of today's launch window for Mission 51L with America's first private citizen to fly aboard the shuttle in NASA's spaceflight participation program This will be the 10th flight for the Orbiter Challenger and the 25th launch for the Space transportation system\n\n[28:33] spk_0: The nominal launch window opens at 9:37 a.m."
+      ],
+      "retrieved_sources": [
+        {
+          "id": "challenger_108-AAG_STS-51L_Mission_Audio_transcript_chunk_0038",
+          "mission": "challenger",
+          "source": "108-AAG_STS-51L_Mission_Audio_transcript",
+          "document_category": "mission_audio",
+          "data_type": "transcript",
+          "chunk_index": 38
+        },
+        {
+          "id": "challenger_108-AAG_STS-51L_Mission_Audio_transcript_chunk_0222",
+          "mission": "challenger",
+          "source": "108-AAG_STS-51L_Mission_Audio_transcript",
+          "document_category": "mission_audio",
+          "data_type": "transcript",
+          "chunk_index": 222
+        },
+        {
+          "id": "challenger_107-AAG_STS-51L_Mission_Audio_transcript_chunk_0000",
+          "mission": "challenger",
+          "source": "107-AAG_STS-51L_Mission_Audio_transcript",
+          "document_category": "mission_audio",
+          "data_type": "transcript",
+          "chunk_index": 0
+        }
+      ],
+      "status": "partial_metric_error",
+      "scores": {
+        "bleu_score": 0.04016138436407654,
+        "rouge_score": 0.24358974358974358,
+        "score_errors": {
+          "response_relevancy": "OpenAIInvalidRequestError: Error code: 400 - Model 'unavailable-model' is not available for your organization. The model may not be configured or enabled. Please contact your administrator.",
+          "faithfulness": "OpenAIInvalidRequestError: Error code: 400 - Model 'unavailable-model' is not available for your organization. The model may not be configured or enabled. Please contact your administrator."
+        }
+      }
+    },
+    {
+      "question": "What problems did the Apollo 13 crew encounter during their mission?",
+      "category": "Emergency/Disaster Analysis",
+      "reference": "Apollo 13 suffered a critical failure on April 13, 1970, when an oxygen tank explosion in the Service Module compromised the Command Module's power, oxygen, and water systems. The crew used the Lunar Module Aquarius to return safely to Earth.",
+      "generated_answer": "During the Apollo 13 mission, the crew encountered significant issues primarily related to the loss of oxygen flow and fuel cell functionality. Specifically, the following problems were documented:\n\n1. **Loss of Oxygen Flow**: The flight controllers in Houston noted that the Apollo 13 crew was losing oxygen flow through fuel cell three. This prompted instructions for the crew to close the react valve on that fuel cell to manage the situation.\n\n2. **Caution and Warning Signals**: The crew was advised to expect a caution and warning regarding hydrogen tank 1, indicating potential issues with that tank, although it was specified that there were no immediate problems at that time.\n\nThese issues were critical as they affected the spacecraft's life support systems and power generation capabilities, leading to a series of troubleshooting measures by both the crew and mission control.\n\nSources:\n- Apollo 13 | Public Affairs Officer | AS13_PAO_textract_full_text (Source 1)\n- Apollo 13 | Public Affairs Officer | AS13_PAO_textract_full_text (Source 2)\n- Apollo 13 | Public Affairs Officer | AS13_PAO_textract_full_text (Source 3)",
+      "retrieved_contexts": [
+        "o\ntrouble shoot with Apollo 13 crew, closely watching oxygen\nquantities and pressures in the command module. Isolating\nthe search tank leaves oxygen for entry if this should become\nnecessary. Also, if necessary, the 13 crew could open a\ntunnel and use oxygen from the lunar module.\nCAPCOM\nApollo 13, how do you read.\nCAP COM Okay, 13, this is HOuston. It appears that\nwe are losing 02 flow -\nEND OF TAPE\n\n--- PAGE 242 ---\nAPOLLO 13 MISSION COMMENTARY 4-13-70 CST 10:10P GET 56:57:00 175/1\nCAP COM Okay 13, this is Houston. It appears\nto us that you're loosing 02 flow through fuel cell three.\nSo we want you to close the react valve on fuel cell three.\nIt looks like fuel cell 1 and 2 are trying to hold up okay.\nYou copy?",
+        "the flight of Apollo 13. Our\ndigital display presently shows the Apollo 13 spacecraft at\nan altitude of 170 752 nautical miles, continuing to slow\ndown now at a speed of 3410 feet per second. A relatively\nquiet period here on the second shift that the White Flight\nControl Team has pulled at this point in time. Most of the\nflight controllers talking things over with their respective\nbackrooms. We have not had contact with the crew for almost\nan hour. We'll stand by and continue to monitor at 52 hours,\n7 minutes into the flight. This is Apollo Control, Houston.\nCAP COM\nApollo 13, Houston.\nSC\nGo ahead, Houston.\nCAP COM\nJim, just an adivsory, expect a caution\nand warning on H2 tank 1 pretty quick. No problems, just\nwarning.\nSC\nOkay.",
+        "s fine. Apollo 13\nat this time is 137 250 nautical miles from earth, travelling\nat a speed of 4 219 feet per second. The crew should be\nbeginning their scheduled 10 hour rest period, shortly.\nThat rest period is scheduled to begin at a ground elapsed\ntime of 37 hours. They've completed all items in the flight\nplan necessary to beginning the sleep period. At 36 hours\n52 minutes, this is Apollo Control, Houston.\nCAPCOM Apollo 13, Houston. Were you\ntrying to call?\nSC\nGo ahead, Houston.\nSC\nHouston. 13.\nCAP COM Apollo 13, Houston. We thought\nyou were trying to call. Were you?\nSC\nI don't believe so unless we inadvertently\nhit the microphone button.\nSC\nMust have been some other guy trying\nto call, Jack.\nSC\nYou trying to get the word to me,\nJack.\nCAP COM Roger."
+      ],
+      "retrieved_sources": [
+        {
+          "id": "apollo_13_AS13_PAO_textract_full_text_chunk_0636",
+          "mission": "apollo_13",
+          "source": "AS13_PAO_textract_full_text",
+          "document_category": "public_affairs_officer",
+          "data_type": "text_extract",
+          "chunk_index": 636
+        },
+        {
+          "id": "apollo_13_AS13_PAO_textract_full_text_chunk_0536",
+          "mission": "apollo_13",
+          "source": "AS13_PAO_textract_full_text",
+          "document_category": "public_affairs_officer",
+          "data_type": "text_extract",
+          "chunk_index": 536
+        },
+        {
+          "id": "apollo_13_AS13_PAO_textract_full_text_chunk_0446",
+          "mission": "apollo_13",
+          "source": "AS13_PAO_textract_full_text",
+          "document_category": "public_affairs_officer",
+          "data_type": "text_extract",
+          "chunk_index": 446
+        }
+      ],
+      "status": "partial_metric_error",
+      "scores": {
+        "bleu_score": 0.03243372721926307,
+        "rouge_score": 0.10091743119266057,
+        "score_errors": {
+          "response_relevancy": "OpenAIInvalidRequestError: Error code: 400 - Model 'unavailable-model' is not available for your organization. The model may not be configured or enabled. Please contact your administrator.",
+          "faithfulness": "OpenAIInvalidRequestError: Error code: 400 - Model 'unavailable-model' is not available for your organization. The model may not be configured or enabled. Please contact your administrator."
+        }
+      }
+    }
+  ],
+  "aggregate": {
+    "bleu_score": {
+      "mean": 0.03629755579166981,
+      "min": 0.03243372721926307,
+      "max": 0.04016138436407654,
+      "count": 2,
+      "errors": 0
+    },
+    "faithfulness": {
+      "mean": null,
+      "min": null,
+      "max": null,
+      "count": 0,
+      "errors": 2
+    },
+    "response_relevancy": {
+      "mean": null,
+      "min": null,
+      "max": null,
+      "count": 0,
+      "errors": 2
+    },
+    "rouge_score": {
+      "mean": 0.17225358739120208,
+      "min": 0.10091743119266057,
+      "max": 0.24358974358974358,
+      "count": 2,
+      "errors": 0
+    }
+  }
+}

@@ -279,7 +279,7 @@ def generate_response(
 
 def verify_response_quality(
     question: str, answer: str, contexts: List[str], reference: str
-) -> Dict[str, float]:
+) -> Dict[str, Any]:
     """
     Evaluate the quality of an LLM response using RAGAS metrics.
 
@@ -316,7 +316,7 @@ def verify_response_quality(
         return {"error": "Evaluation failed..."}  # type: ignore
 
 
-def show_evaluation_metrics(scores: Dict[str, float]):
+def show_evaluation_metrics(scores: Dict[str, Any]):
     """
     Render RAGAS evaluation metrics in the Streamlit sidebar.
 
@@ -335,6 +335,8 @@ def show_evaluation_metrics(scores: Dict[str, float]):
     Notes
     -----
     * The progress bar is clamped between 0.0 and 1.0; values outside this range are automatically capped.
+    * Metrics that could not be computed are reported under ``"score_errors"``
+    and displayed as a warning; they are not shown as a 0% score.
     * This function should be called after a successful evaluation to provide immediate visual feedback to the user.
     """
     if "error" in scores:
@@ -351,6 +353,14 @@ def show_evaluation_metrics(scores: Dict[str, float]):
                 delta=None,
             )
             st.sidebar.progress(min(max(score, 0.0), 1.0))
+
+    score_errors = scores.get("score_errors") or {}
+    if isinstance(score_errors, dict) and score_errors:
+        st.sidebar.warning("Some metrics could not be computed")
+        for metric_name, message in score_errors.items():
+            st.sidebar.caption(
+                f"**{metric_name.replace('_', ' ').title()}**: {message}"
+            )
 
 
 def main():
@@ -493,10 +503,20 @@ def main():
                 if "error" in results and "per_question" not in results:
                     st.error(results["error"])
                 else:
-                    st.success(
-                        "Batch evaluation completed "
-                        "(retrieval → generation → metrics)."
-                    )
+                    summary = results.get("evaluation_summary", {})
+                    if summary.get("with_metric_errors") or summary.get(
+                        "pipeline_errors"
+                    ):
+                        st.warning(
+                            "Batch evaluation completed with errors "
+                            "(retrieval → generation → metrics). "
+                            "See per-question status and score_errors."
+                        )
+                    else:
+                        st.success(
+                            "Batch evaluation completed "
+                            "(retrieval → generation → metrics)."
+                        )
                     st.caption(
                         "Results saved to: "
                         f"{results.get('metadata', {}).get('output_path', 'n/a')}"

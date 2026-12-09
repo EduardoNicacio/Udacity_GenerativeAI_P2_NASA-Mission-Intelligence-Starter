@@ -162,7 +162,9 @@ def _run_async(coroutine):
     return _get_event_loop().run_until_complete(coroutine)
 
 
-async def _score_metrics(metrics_to_run, sample) -> Dict[str, float]:
+async def _score_metrics(
+    metrics_to_run, sample
+) -> Tuple[Dict[str, float], Dict[str, str]]:
     """Compute every RAGAS metric for one sample inside a single event loop.
 
     Parameters
@@ -176,22 +178,45 @@ async def _score_metrics(metrics_to_run, sample) -> Dict[str, float]:
 
     Returns
     -------
-    dict[str, float]
-        Metric name mapped to its score.  A metric that raises is logged and
-        reported as ``0.0`` without preventing the remaining metrics (and
+    tuple[dict[str, float], dict[str, str]]
+        ``(scores, score_errors)``.  ``scores`` contains only successfully
+        computed numeric values.  ``score_errors`` maps a metric name to the
+        reason it could not be computed (raised exception or non-numeric
+        result), so failures are never reported as a valid ``0.0`` score.
+        A failing metric does not prevent the remaining metrics (and
         questions) from being evaluated.
     """
     results: Dict[str, float] = {}
+    score_errors: Dict[str, str] = {}
     for metric_name, metric in metrics_to_run:
         try:
             score = await metric.single_turn_ascore(sample)
-            results[metric_name] = float(score) if score is not None else 0.0
         except Exception as e:
+            message = f"{type(e).__name__}: {e}"
             logger.warning(
                 f"Couldn't calculate the score for metric {metric_name}: {e}"
             )
-            results[metric_name] = 0.0
-    return results
+            score_errors[metric_name] = message
+            continue
+
+        if score is None:
+            message = "metric returned no score (None)"
+            logger.warning(
+                f"Couldn't calculate the score for metric {metric_name}: {message}"
+            )
+            score_errors[metric_name] = message
+            continue
+
+        try:
+            results[metric_name] = float(score)
+        except (TypeError, ValueError):
+            message = f"metric returned a non-numeric score: {score!r}"
+            logger.warning(
+                f"Couldn't calculate the score for metric {metric_name}: {message}"
+            )
+            score_errors[metric_name] = message
+
+    return results, score_errors
 
 
 def evaluate_response_quality(
@@ -199,7 +224,7 @@ def evaluate_response_quality(
     answer: str,
     contexts: List[str],
     reference: Optional[str] = None,
-) -> Dict[str, float]:
+) -> Dict[str, Any]:
     """Evaluate the quality of a single RAG response.
 
     The function computes **Response Relevancy** and **Faithfulness** for every
@@ -222,12 +247,16 @@ def evaluate_response_quality(
 
     Returns
     -------
-    dict[str, float] | dict[str, str]
+    dict[str, float | dict]
         A mapping from metric names to their numeric scores.  The keys are:
         ``response_relevancy`` and ``faithfulness``; optionally
         ``bleu_score`` and ``rouge_score`` when a reference is provided.
-        In error cases the dictionary contains a single key ``"error"``
-        with a human-readable message.
+        When one or more metrics could not be computed, the dictionary also
+        contains ``"score_errors"`` mapping each failed metric name to an
+        explicit error message; the failed metric is omitted from the numeric
+        scores instead of being reported as ``0.0``.  In error cases where the
+        evaluation cannot run at all, the dictionary contains a single key
+        ``"error"`` with a human-readable message.
 
     Notes
     -----
@@ -239,8 +268,8 @@ def evaluate_response_quality(
     * The LLM wrapper uses ``gpt-4o-mini`` by default (override it with the
     ``RAGAS_EVALUATOR_MODEL`` environment variable); if the API key
     starts with ``"voc"``, it points to the Vocareum endpoint.
-    * Metric failures are logged as warnings and result in a score of ``0.0``
-    for that metric.
+    * Metric failures are logged as warnings and returned under
+    ``"score_errors"``; they are never converted into valid ``0.0`` scores.
     * The function is stateless: each call creates fresh LLM and embeddings
     wrappers, which keeps memory usage low but may incur API latency on large
     batches.  For high-throughput pipelines consider reusing the wrapper
@@ -318,9 +347,14 @@ def evaluate_response_quality(
 
         # Evaluate every metric inside one coroutine (and therefore one event
         # loop); this keeps RAGAS executors valid across metrics.
-        results = _run_async(_score_metrics(metrics_to_run, sample))
+        results, score_errors = _run_async(_score_metrics(metrics_to_run, sample))
+        if score_errors:
+            # Surface metric failures explicitly instead of returning a fake 0.0
+            results["score_errors"] = score_errors  # type: ignore[assignment]
 
-        logger.debug(f"Computed metrics: {list(results.keys())}")
+        logger.debug(
+            f"Computed metrics: {list(results.keys())}; errors: {list(score_errors)}"
+        )
         return results
 
     except Exception as e:
@@ -422,6 +456,10 @@ def evaluate_batch(
     * If a question yields no retrieved context or the generation fails, the
       per-question record carries an ``error`` instead of a fake context; the
       remaining questions still run.
+    * Metric failures are never converted into ``0.0`` scores.  Each record
+      gets a ``status`` and the failed metrics appear under
+      ``scores["score_errors"]``; aggregates report ``count`` (successful
+      scores) and ``errors`` separately.
     * Dataset items that provide their own ``contexts`` (JSON datasets) keep
       them; the bundled text dataset has none, so retrieval always runs.
     """
@@ -463,6 +501,7 @@ def evaluate_batch(
 
     per_question: List[Dict[str, Any]] = []
     all_scores: Dict[str, List[float]] = {}
+    metric_error_counts: Dict[str, int] = {}
 
     for item in questions:
         question = (item.get("question") or "").strip()
@@ -476,10 +515,12 @@ def evaluate_batch(
             "generated_answer": "",
             "retrieved_contexts": [],
             "retrieved_sources": [],
+            "status": "scored",
         }
 
         if not question:
             record["scores"] = {"error": "Question cannot be empty"}
+            record["status"] = "invalid_question"
             per_question.append(record)
             continue
 
@@ -511,6 +552,7 @@ def evaluate_batch(
                 record["scores"] = {
                     "error": "No documents retrieved for this question"
                 }
+                record["status"] = "no_context"
                 per_question.append(record)
                 continue
 
@@ -520,6 +562,7 @@ def evaluate_batch(
                 record["scores"] = {
                     "error": f"Answer generation failed: {answer!r}"
                 }
+                record["status"] = "generation_error"
                 per_question.append(record)
                 continue
 
@@ -527,27 +570,73 @@ def evaluate_batch(
                 question, answer, contexts, reference=reference
             )
             record["scores"] = scores
+            if "error" in scores:
+                record["status"] = "evaluation_error"
+            elif scores.get("score_errors"):
+                numeric = [
+                    key for key, value in scores.items()
+                    if isinstance(value, (int, float))
+                ]
+                record["status"] = (
+                    "partial_metric_error" if numeric else "metric_error"
+                )
+            else:
+                record["status"] = "scored"
         except Exception as e:
             logger.error(f"Batch evaluation failed for question {question!r}: {e}")
             record["scores"] = {"error": f"Batch evaluation failed: {e}"}
+            record["status"] = "evaluation_error"
             per_question.append(record)
             continue
 
         per_question.append(record)
 
-        for metric, val in scores.items():
-            if metric != "error" and isinstance(val, (int, float)):
-                all_scores.setdefault(metric, []).append(val)
+        for metric, value in scores.items():
+            if metric in ("error", "score_errors"):
+                continue
+            if isinstance(value, (int, float)):
+                all_scores.setdefault(metric, []).append(value)
 
-    # Compute aggregates
-    aggregate: Dict[str, Dict[str, float]] = {}
-    for metric, vals in all_scores.items():
+        for metric in scores.get("score_errors", {}):
+            metric_error_counts[metric] = metric_error_counts.get(metric, 0) + 1
+
+    # Count how each question finished so the report can distinguish a genuine
+    # low score from a metric that could not be computed.
+    status_counts: Dict[str, int] = {}
+    for record in per_question:
+        status = record.get("status", "scored")
+        status_counts[status] = status_counts.get(status, 0) + 1
+
+    # Compute aggregates over valid numeric scores only.  ``count`` is the
+    # number of successful scores and ``errors`` the number of metric failures
+    # for that metric; no fake 0.0 values are included.
+    aggregate: Dict[str, Dict[str, Any]] = {}
+    for metric in sorted(set(all_scores) | set(metric_error_counts)):
+        vals = all_scores.get(metric, [])
         aggregate[metric] = {
-            "mean": sum(vals) / len(vals) if vals else 0.0,
-            "min": min(vals) if vals else 0.0,
-            "max": max(vals) if vals else 0.0,
+            "mean": sum(vals) / len(vals) if vals else None,
+            "min": min(vals) if vals else None,
+            "max": max(vals) if vals else None,
             "count": len(vals),
+            "errors": metric_error_counts.get(metric, 0),
         }
+
+    evaluation_summary: Dict[str, Any] = {
+        "questions": len(questions),
+        "scored": status_counts.get("scored", 0),
+        "with_metric_errors": (
+            status_counts.get("partial_metric_error", 0)
+            + status_counts.get("metric_error", 0)
+        ),
+        "pipeline_errors": (
+            status_counts.get("invalid_question", 0)
+            + status_counts.get("no_context", 0)
+            + status_counts.get("generation_error", 0)
+            + status_counts.get("evaluation_error", 0)
+        ),
+        "metric_error_counts": metric_error_counts,
+        "status_counts": status_counts,
+    }
 
     results: Dict[str, Any] = {
         "metadata": {
@@ -561,6 +650,7 @@ def evaluate_batch(
             "generated_at": datetime.now().isoformat(),
             "output_path": None,
         },
+        "evaluation_summary": evaluation_summary,
         "per_question": per_question,
         "aggregate": aggregate,
     }
@@ -654,6 +744,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     print("=" * 80)
     for index, record in enumerate(results["per_question"], start=1):
         print(f"\n[{index}] {record['question']}")
+        print(f"    status    : {record.get('status', 'unknown')}")
         print(f"    reference : {record['reference'][:160]}")
         print(f"    answer    : {record['generated_answer'][:160]}")
         print(
@@ -665,18 +756,46 @@ def main(argv: Optional[List[str]] = None) -> int:
                 f"      - {source['id']} "
                 f"({source['mission']} | {source['document_category']})"
             )
-        print(f"    scores    : {record['scores']}")
+        scores = record.get("scores", {})
+        numeric_scores = {
+            key: value
+            for key, value in scores.items()
+            if isinstance(value, (int, float))
+        }
+        print(f"    scores    : {numeric_scores}")
+        if "error" in scores:
+            print(f"    error     : {scores['error']}")
+        for metric, message in scores.get("score_errors", {}).items():
+            print(f"    metric ERR: {metric}: {message}")
 
     print("\n" + "=" * 80)
-    print("AGGREGATE")
+    print("AGGREGATE (valid scores only; 'errors' counts failures)")
     print("=" * 80)
     for metric, statistics in results["aggregate"].items():
         print(f"{metric}: {statistics}")
+
+    summary = results.get("evaluation_summary", {})
+    if summary:
+        print("\n" + "=" * 80)
+        print("EVALUATION SUMMARY")
+        print("=" * 80)
+        print(f"questions          : {summary.get('questions', 0)}")
+        print(f"fully scored       : {summary.get('scored', 0)}")
+        print(f"with metric errors : {summary.get('with_metric_errors', 0)}")
+        print(f"pipeline errors    : {summary.get('pipeline_errors', 0)}")
+        if summary.get("metric_error_counts"):
+            print(f"metric error counts: {summary['metric_error_counts']}")
 
     saved_path = results.get("metadata", {}).get("output_path")
     if saved_path:
         print(f"\nSaved JSON: {saved_path}")
 
+    if summary.get("with_metric_errors") or summary.get("pipeline_errors"):
+        print(
+            "\nWARNING: some questions or metrics could not be evaluated; "
+            "see status/score_errors above."
+        )
+        return 1
     return 0
 
 
@@ -714,16 +833,18 @@ def _load_dataset(path: str) -> List[Dict[str, Any]]:
     an error in :func:`evaluate_response_quality`.
     """
     if path.endswith(".json"):
-        with open(path, "r") as f:
+        with open(path, "r", encoding="utf-8-sig") as f:
             return json.load(f)
 
     # Parse plain-text format
     questions: List[Dict[str, Any]] = []
     current: Dict[str, Any] = {}
 
-    with open(path, "r") as f:
+    # utf-8-sig transparently strips a BOM if present, so datasets saved by
+    # Windows editors still parse (otherwise the first "Q:" line is missed).
+    with open(path, "r", encoding="utf-8-sig") as f:
         for line in f:
-            line = line.strip()
+            line = line.strip().lstrip("\ufeff")
             if not line or line.startswith("#") or line.startswith("="):
                 if current.get("question"):
                     questions.append(current)

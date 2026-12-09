@@ -7,15 +7,25 @@
     "n_results": 3,
     "mission_filter": null,
     "questions": 10,
-    "generated_at": "2026-12-08T11:52:31.071764",
+    "generated_at": "2026-12-08T19:20:00.127929",
     "output_path": "C:\\udacity\\GenerativeAI\\Udacity_GenerativeAI_P2_NASA-Mission-Intelligence-Starter\\test_results\\batch_evaluation_results.json"
+  },
+  "evaluation_summary": {
+    "questions": 10,
+    "scored": 10,
+    "with_metric_errors": 0,
+    "pipeline_errors": 0,
+    "metric_error_counts": {},
+    "status_counts": {
+      "scored": 10
+    }
   },
   "per_question": [
     {
       "question": "Who were the crew members aboard the Space Shuttle Challenger on mission STS-51L?",
       "category": "Crew",
       "reference": "The STS-51L crew comprised seven highly trained individuals: Commander Francis R. Scobee, Pilot Michael J. Smith, Mission Specialists Judith A. Resnik, Ellison S. Onizuka, and Ronald E. McNair, Payload Specialist Gregory B. Jarvis, and Educator Mission Specialist Sharon Christa McAuliffe, selected as part of NASA's Teacher in Space Project.",
-      "generated_answer": "The crew members aboard the Space Shuttle Challenger for mission STS-51L were:\n\n1. Francis Dick Scobee - Commander\n2. Michael J. Smith - Pilot\n3. Judy Resnik - Mission Specialist\n4. Ellison Onizuka - Mission Specialist\n5. Ronald McNair - Mission Specialist\n6. Krista McAuliffe - Payload Specialist (Teacher in Space participant)\n7. Greg Jarvis - Payload Specialist\n\nThis mission was notable for including Krista McAuliffe, who was the first private citizen selected to fly in space. \n\nSources:\n- Source 1: Challenger | Mission Audio | 108-AAG_STS-51L_Mission_Audio_transcript\n- Source 2: Challenger | Mission Audio | 108-AAG_STS-51L_Mission_Audio_transcript\n- Source 3: Challenger | Mission Audio | 107-AAG_STS-51L_Mission_Audio_transcript",
+      "generated_answer": "The crew members aboard the Space Shuttle Challenger on mission STS-51L were:\n\n1. Francis Dick Scobee - Commander\n2. Michael J. Smith - Pilot\n3. Judy Resnik - Mission Specialist\n4. Ellison Onizuka - Mission Specialist\n5. Ronald McNair - Mission Specialist\n6. Krista McAuliffe - Payload Specialist (Teacher and first private citizen to fly in space)\n7. Greg Jarvis - Payload Specialist\n\nThis mission was notable for including Krista McAuliffe, who was part of NASA's Teacher in Space Project. \n\nSources:\n- Source 1: Challenger | Mission Audio | 108-AAG_STS-51L_Mission_Audio_transcript\n- Source 2: Challenger | Mission Audio | 108-AAG_STS-51L_Mission_Audio_transcript\n- Source 3: Challenger | Mission Audio | 107-AAG_STS-51L_Mission_Audio_transcript",
       "retrieved_contexts": [
         "reg Jarvis all members of the uh 51 L crew\n\n[24:57] spk_2: And we're going to give it another shot today\n\n[25:01] spk_2: There they are\n\n[25:03] spk_2: The crew of Mission 51L\n\n[25:06] spk_2: Including teacher and space participant and the first private citizen to fly in space Krista McAuliffe\n\n[25:13] spk_2: The 10 member I crew and 6 member uh debris and red crew team has uh cleared the roadblocks set up to prevent people from entering the 3 mile blast danger area that surrounds the pad\n\n[25:27] spk_2: And they're now on their way into the pad The group is made up of engineers from several NASA field centers and contractor organizations They'll go first to the zero level of the shuttle's transportable launch platform to inspect the tanks aft dome and the s",
         "ing\n\n[158:25] spk_4: These searches have not revealed any evidence that the crew of Challenger survived\n\n[158:32] spk_4: The dedicated crew members of Challenger\n\n[158:35] spk_4: Our commander Francis Dick Scobie\n\n[158:40] spk_4: Pilot Michael J Smith\n\n[158:43] spk_4: Mission specialist Doctor Judy Resnick\n\n[158:48] spk_4: Ellison Onazuka and Doctor Ronald McNair\n\n[158:53] spk_4: And payload specialists on board were Kristen McAuliffe\n\n[158:57] spk_4: And Greg Jarvis\n\n[159:00] spk_4: All early indications in the launch control center the Kennedy Space Center have indicated that the launch was normal\n\n[159:08] spk_4: Up to approximately 11\n\n[159:11] spk_4: 40 a.m.",
@@ -47,18 +57,19 @@
           "chunk_index": 0
         }
       ],
+      "status": "scored",
       "scores": {
-        "response_relevancy": 0.9973439258312732,
+        "response_relevancy": 0.9999996410042146,
         "faithfulness": 1.0,
         "bleu_score": 0.042465493726565724,
-        "rouge_score": 0.27672955974842767
+        "rouge_score": 0.3312883435582822
       }
     },
     {
       "question": "What problems did the Apollo 13 crew encounter during their mission?",
       "category": "Emergency/Disaster Analysis",
       "reference": "Apollo 13 suffered a critical failure on April 13, 1970, approximately 56 hours into the mission, when an oxygen tank explosion in the Service Module compromised the Command Module's power, oxygen, and water systems. The crew utilized the Lunar Module Aquarius as a lifeline, executing precise maneuvers and resource conservation measures to ensure a safe return to Earth. This mission exemplifies NASA's resilience and problem-solving capabilities under extreme conditions.",
-      "generated_answer": "During the Apollo 13 mission, the crew encountered significant problems primarily related to the loss of oxygen flow and issues with the fuel cells. Specifically, the following issues were documented:\n\n1. **Loss of Oxygen Flow**: The crew was informed that they were losing oxygen flow through fuel cell three. This prompted instructions from Mission Control to close the react valve on that fuel cell to manage the situation. Fuel cells one and two were reported to be functioning adequately at that time.\n\n2. **Warnings on Hydrogen Tank**: There was an advisory from Mission Control indicating that the crew should expect a caution and warning related to hydrogen tank one, although it was noted that there were no immediate problems associated with it.\n\nThese issues were critical as they affected the life support systems and power generation capabilities of the spacecraft, leading to a need for the crew to utilize the lunar module as a \"lifeboat\" for survival during the mission.\n\nSources:\n- Apollo 13 | Public Affairs Officer | AS13_PAO_textract_full_text (Source 1)\n- Apollo 13 | Public Affairs Officer | AS13_PAO_textract_full_text (Source 2)\n- Apollo 13 | Public Affairs Officer | AS13_PAO_textract_full_text (Source 3)",
+      "generated_answer": "The Apollo 13 crew encountered several critical problems during their mission, primarily related to the loss of oxygen flow and issues with the fuel cells. Notably:\n\n1. **Loss of Oxygen Flow**: The crew experienced a loss of oxygen flow through fuel cell three, which prompted mission control to advise the crew to close the react valve on that fuel cell. This indicated a potential failure in the oxygen supply that was crucial for both life support and power generation.\n\n2. **Warnings on Hydrogen Tank**: There were cautions and warnings regarding hydrogen tank 1, indicating that the crew would soon receive alerts about potential issues with that system.\n\nThese issues contributed to the overall crisis during the Apollo 13 mission, which ultimately led to the need for the crew to utilize the lunar module as a lifeboat for survival and return to Earth.\n\nSources:\n- Apollo 13 | Public Affairs Officer | AS13_PAO_textract_full_text (Source 1)\n- Apollo 13 | Public Affairs Officer | AS13_PAO_textract_full_text (Source 2)\n- Apollo 13 | Public Affairs Officer | AS13_PAO_textract_full_text (Source 3)",
       "retrieved_contexts": [
         "o\ntrouble shoot with Apollo 13 crew, closely watching oxygen\nquantities and pressures in the command module. Isolating\nthe search tank leaves oxygen for entry if this should become\nnecessary. Also, if necessary, the 13 crew could open a\ntunnel and use oxygen from the lunar module.\nCAPCOM\nApollo 13, how do you read.\nCAP COM Okay, 13, this is HOuston. It appears that\nwe are losing 02 flow -\nEND OF TAPE\n\n--- PAGE 242 ---\nAPOLLO 13 MISSION COMMENTARY 4-13-70 CST 10:10P GET 56:57:00 175/1\nCAP COM Okay 13, this is Houston. It appears\nto us that you're loosing 02 flow through fuel cell three.\nSo we want you to close the react valve on fuel cell three.\nIt looks like fuel cell 1 and 2 are trying to hold up okay.\nYou copy?",
         "the flight of Apollo 13. Our\ndigital display presently shows the Apollo 13 spacecraft at\nan altitude of 170 752 nautical miles, continuing to slow\ndown now at a speed of 3410 feet per second. A relatively\nquiet period here on the second shift that the White Flight\nControl Team has pulled at this point in time. Most of the\nflight controllers talking things over with their respective\nbackrooms. We have not had contact with the crew for almost\nan hour. We'll stand by and continue to monitor at 52 hours,\n7 minutes into the flight. This is Apollo Control, Houston.\nCAP COM\nApollo 13, Houston.\nSC\nGo ahead, Houston.\nCAP COM\nJim, just an adivsory, expect a caution\nand warning on H2 tank 1 pretty quick. No problems, just\nwarning.\nSC\nOkay.",
@@ -90,18 +101,19 @@
           "chunk_index": 446
         }
       ],
+      "status": "scored",
       "scores": {
-        "response_relevancy": 0.9712034181314196,
-        "faithfulness": 0.6666666666666666,
-        "bleu_score": 0.05486024359355534,
-        "rouge_score": 0.13382899628252787
+        "response_relevancy": 0.960981523843455,
+        "faithfulness": 0.9090909090909091,
+        "bleu_score": 0.05377336385080629,
+        "rouge_score": 0.1752988047808765
       }
     },
     {
       "question": "How did the Apollo 13 crew manage their return to Earth after the oxygen tank explosion?",
       "category": "Emergency/Disaster Analysis",
       "reference": "Following the oxygen tank rupture, the Apollo 13 crew transitioned to the Lunar Module Aquarius, which served as a critical backup system. They executed a free-return trajectory burn using the LM's descent engine, conserved power and consumables, and endured harsh conditions before successfully reentering Earth's atmosphere and splashing down in the Pacific Ocean on April 17, 1970.",
-      "generated_answer": "The Apollo 13 crew managed their return to Earth after the oxygen tank explosion through a series of critical maneuvers and resource management strategies. Following the explosion, the crew faced a loss of oxygen flow, particularly from fuel cell three, prompting Mission Control to instruct them to close the react valve on that fuel cell to conserve resources. \n\nThe crew utilized the lunar module (LM) as a \"lifeboat,\" which allowed them to share a common atmosphere between the command module (CM) and the LM. At one point, the LM had approximately 50.6 pounds of oxygen and 300 pounds of water available. The cabin pressure was maintained steadily between 4.7 to 5 pounds in both spacecraft, which was crucial for the crew's survival.\n\nTo facilitate their return, a maneuver was planned to bring them back to Earth somewhat earlier than the normal free return trajectory. This maneuver was scheduled to occur at 79 hours and 27 minutes into the mission, requiring a velocity change of 845 feet per second. The planned splashdown location was in the southwest Pacific, north of New Zealand, at about 142 hours and 47 minutes into the mission.\n\nOverall, the crew's ability to adapt to the situation, conserve resources, and execute the necessary maneuvers under pressure was key to their successful return.\n\nSources:\n- Source 1: Apollo 13 | Public Affairs Officer | AS13_PAO_textract_full_text\n- Source 2: Apollo 13 | Public Affairs Officer | AS13_PAO_textract_full_text\n- Source 3: Apollo 13 | Public Affairs Officer | AS13_PAO_textract_full_text",
+      "generated_answer": "The Apollo 13 crew managed their return to Earth following the oxygen tank explosion through a series of critical maneuvers and resource management strategies. After the explosion, which occurred approximately 56 hours into the mission, the crew and mission control in Houston implemented several key actions:\n\n1. **Power Down Procedures**: The crew was instructed to power down the command module to conserve resources. This included closing the react valve on fuel cell three, which was losing oxygen flow, while fuel cells one and two were still operational.\n\n2. **Use of the Lunar Module (LM)**: The lunar module was utilized as a \"lifeboat.\" The oxygen from the lunar module was available for the crew, and the tunnel connecting the command module and lunar module allowed them to share a common atmosphere. At one point, the lunar module had 50.6 pounds of oxygen and 300 pounds of water on board, which were critical for sustaining life during the return journey.\n\n3. **Trajectory Adjustments**: The crew executed a maneuver to bring them back to Earth earlier than the normal free return trajectory. This maneuver occurred at 79 hours and 27 minutes into the mission and involved a velocity change of 845 feet per second. \n\n4. **Splashdown Planning**: The planned splashdown was set for the southwest Pacific, north of New Zealand, at approximately 142 hours and 47 minutes of ground elapsed time.\n\nThroughout the mission, the crew maintained communication with mission control, receiving guidance and support to ensure their safe return.\n\n### Sources\n- Source 1: Apollo 13 | Public Affairs Officer | AS13_PAO_textract_full_text\n- Source 2: Apollo 13 | Public Affairs Officer | AS13_PAO_textract_full_text\n- Source 3: Apollo 13 | Public Affairs Officer | AS13_PAO_textract_full_text",
       "retrieved_contexts": [
         "o\ntrouble shoot with Apollo 13 crew, closely watching oxygen\nquantities and pressures in the command module. Isolating\nthe search tank leaves oxygen for entry if this should become\nnecessary. Also, if necessary, the 13 crew could open a\ntunnel and use oxygen from the lunar module.\nCAPCOM\nApollo 13, how do you read.\nCAP COM Okay, 13, this is HOuston. It appears that\nwe are losing 02 flow -\nEND OF TAPE\n\n--- PAGE 242 ---\nAPOLLO 13 MISSION COMMENTARY 4-13-70 CST 10:10P GET 56:57:00 175/1\nCAP COM Okay 13, this is Houston. It appears\nto us that you're loosing 02 flow through fuel cell three.\nSo we want you to close the react valve on fuel cell three.\nIt looks like fuel cell 1 and 2 are trying to hold up okay.\nYou copy?",
         "to Earth somewhat earlier than the\nnormal free return would bring them. This maneuver would\ncome at 79 hours 27 minutes ground elapse time. Would\nenvolve 845 feet per second velocity change. Splash down\nwould be in the southwest Pacific, north of New Zealand at\nabout 142 hours 47 minutes ground elapse time. At the present\ntime the LM oxygen quantity is 50.6 pounds and 300 pounds of\nwater on board. Cabin pressure holding steadily and 4.7 up\nto 5 pounds in both spacecraft. The tunnel between the two\nis open so they share a common atmosphere. Apollo 13 now\n193 700 nautical miles out from Earth, velocity 3005 feet\nper second. Missions here in the control room have to do\nwith the power down procedures.",
@@ -133,18 +145,19 @@
           "chunk_index": 18
         }
       ],
+      "status": "scored",
       "scores": {
         "response_relevancy": 1.0000000000000002,
-        "faithfulness": 0.625,
+        "faithfulness": 0.7777777777777778,
         "bleu_score": 0.11191021613657742,
-        "rouge_score": 0.12658227848101264
+        "rouge_score": 0.12753623188405797
       }
     },
     {
       "question": "What was the significance of Neil Armstrong's first words upon stepping onto the lunar surface during Apollo 11?",
       "category": "Historical Significance",
       "reference": "Neil A. Armstrong's statement, \"That's one small step for [a] man, one giant leap for mankind,\" delivered upon setting foot on the Moon on July 20, 1969, remains a defining moment in human history. It symbolized the culmination of NASA's efforts to achieve President John F. Kennedy's vision of landing a man on the Moon and returning him safely to Earth by the end of the 1960s.",
-      "generated_answer": "Neil Armstrong's first words upon stepping onto the lunar surface during the Apollo 11 mission were, \"That's one small step for [a] man, one giant leap for mankind.\" These words are significant as they encapsulate the monumental achievement of landing humans on the Moon, symbolizing not just a national accomplishment for the United States, but a collective milestone for all humanity in the pursuit of exploration and knowledge. Armstrong's statement reflects the broader theme of human curiosity and the desire to explore the unknown, which was a central motivation for the Apollo program.\n\nThe mission itself was a demonstration of human ingenuity and international cooperation, as it involved extensive efforts from thousands of individuals across various sectors, including government, industry, and academia. Armstrong's words thus serve as a reminder of the collaborative spirit that made the Apollo 11 mission possible.\n\nSources:\n- Apollo 11 | NASA Archive | NASA_NTRS_Archive_19710015566_textract_full_text\n- Apollo 11 | Public Affairs Officer | a11transcript_pao_textract_full_text",
+      "generated_answer": "Neil Armstrong's first words upon stepping onto the lunar surface on July 20, 1969, were, \"That's one small step for [a] man, one giant leap for mankind.\" These words are significant as they encapsulate the monumental achievement of the Apollo 11 mission, symbolizing not only the success of the mission itself but also the broader human endeavor to explore and understand the unknown. Armstrong's statement reflects the collaborative effort of countless individuals and organizations that made the lunar landing possible, emphasizing that this achievement was not just for the United States, but for all humanity. \n\nThe phrase has since become iconic, representing the spirit of exploration and the quest for knowledge that drives scientific advancement.\n\nSources:\n- Apollo 11 | NASA Archive | NASA_NTRS_Archive_19710015566_textract_full_text\n- Apollo 11 | Public Affairs Officer | a11transcript_pao_textract_full_text",
       "retrieved_contexts": [
         ".\nOn July 20, 1969, the commitment was met. American\nastronauts left the following message on the lunar sur-\nface: \"Here men from the planet Earth first set foot\nupon the Moon, July 1969 A.D. We came in peace for\nall mankind.\"\nThe achievement belongs to all mankind. But those\nthat made it possible deserve our special thanks.\nFirst, there are three especially brave men -- Neil\nArmstrong, Mike Collins, and Buzz Aldrin. They were\nbacked up by thousands of men and women in NASA, in\nother government agencies, in industry and in uni-\nversities, and in the Congress.",
         "days here on board our spacecraft. We've come to the conclusion that this has\nbeen far more than 3 men on a voyage to the moon. More still than the efforts of a\ngovernment and industry team. More even, than the efforts of one nation. We feel that this\nstands as a symbol of the insatiable curiosity of all mankind to explore the unknown. Neil's\nstatement the other day upon first setting foot on the surface of the moon, \"this is a small\nstep for a man, but a great leap for mankind,\" I believe sums up these feelings very nicely. We\naccepted the challenge of going to the moon. The acceptance of this challenge was\ninevitable. The relative ease with which we carried out our mission, I believe, is a tribute to\nthe timeliness of that acceptance.",
@@ -176,18 +189,19 @@
           "chunk_index": 13
         }
       ],
+      "status": "scored",
       "scores": {
-        "response_relevancy": 0.9457296800177403,
-        "faithfulness": 0.75,
-        "bleu_score": 0.2602364289395621,
-        "rouge_score": 0.2531645569620253
+        "response_relevancy": 0.9170286838828333,
+        "faithfulness": 0.7142857142857143,
+        "bleu_score": 0.3167406440632792,
+        "rouge_score": 0.26540284360189575
       }
     },
     {
       "question": "What were the key findings of the Rogers Commission report following the Challenger disaster?",
       "category": "Investigation and Reform",
       "reference": "The Rogers Commission identified critical factors contributing to the Challenger accident, including the failure of the Solid Rocket Booster O-ring due to low temperatures, flawed decision-making processes, and inadequate communication between NASA and contractor personnel. The report recommended organizational reforms, enhanced safety protocols, and a renewed emphasis on engineering rigor and accountability.",
-      "generated_answer": "The key findings of the Rogers Commission report following the Challenger disaster included:\n\n1. **O-Ring Failure**: The primary cause of the Challenger disaster was identified as the failure of the O-rings in the solid rocket boosters. The O-rings did not properly seal due to the cold weather conditions on the day of the launch, which allowed hot gases to escape and ultimately led to the destruction of the shuttle.\n\n2. **Decision-Making Process**: The Commission criticized NASA's decision-making process, highlighting that concerns raised by engineers regarding the launch in cold temperatures were not adequately addressed. There was a failure in communication between engineers and management, which contributed to the decision to proceed with the launch.\n\n3. **Safety Culture**: The report pointed out deficiencies in NASA's safety culture, suggesting that there was a normalization of deviance where safety concerns were overlooked or dismissed. This culture contributed to the decision to launch despite known risks.\n\n4. **Inadequate Testing**: The Commission noted that there was insufficient testing of the solid rocket boosters under the conditions present on the day of the launch. The lack of comprehensive data on the performance of the O-rings at low temperatures was a significant oversight.\n\n5. **Recommendations for Improvement**: The report made several recommendations for improving safety in future missions, including a more rigorous approach to risk assessment, better communication channels within NASA, and a reevaluation of the shuttle program's management structure.\n\nThese findings were critical in reshaping NASA's approach to safety and risk management in subsequent missions.\n\nSources:\n- Source 1: Challenger | Mission Audio | 109-AAG_STS-51L_Mission_Audio_transcript\n- Source 2: Challenger | Mission Audio | 108-AAG_STS-51L_Mission_Audio_transcript\n- Source 3: Challenger | Mission Audio | 108-AAG_STS-51L_Mission_Audio_transcript",
+      "generated_answer": "The Rogers Commission report, established to investigate the Challenger disaster, identified several key findings:\n\n1. **O-Ring Failure**: The primary cause of the disaster was determined to be the failure of the O-rings in the right solid rocket booster (SRB). The O-rings did not properly seal due to the unusually cold temperatures on the day of the launch, which compromised their integrity.\n\n2. **Management and Communication Issues**: The report highlighted significant failures in communication and decision-making processes within NASA and its contractors. Concerns raised by engineers about the launch conditions were not adequately addressed by management, leading to the decision to proceed with the launch despite the risks.\n\n3. **Launch Conditions**: The cold weather on the day of the launch was a critical factor. The temperature was significantly lower than what had been experienced during previous launches, which raised concerns about the performance of the O-rings.\n\n4. **Safety Culture**: The commission noted a lack of a robust safety culture within NASA at the time. The organization prioritized schedule and budget over safety considerations, which contributed to the decision to launch under questionable conditions.\n\n5. **Recommendations for Future Practices**: The report made several recommendations aimed at improving safety in future missions, including changes to the decision-making process, enhanced communication protocols, and a reevaluation of safety priorities.\n\nThese findings were crucial in shaping NASA's approach to safety and risk management in subsequent missions.\n\nSources:\n- Source 1: Challenger | Mission Audio | 109-AAG_STS-51L_Mission_Audio_transcript\n- Source 2: Challenger | Mission Audio | 108-AAG_STS-51L_Mission_Audio_transcript\n- Source 3: Challenger | Mission Audio | 108-AAG_STS-51L_Mission_Audio_transcript",
       "retrieved_contexts": [
         "fly Flight safety is our\n\n[07:53] spk_0: Number one priority in the space shuttle program and certainly when you see an event like this this morning we are going to have to do a very detailed assessment of the set of circumstances to try to understand what occurred and we will then in turn assess the impacts of that to determine where we go in the future\n\n[08:14] spk_1: OK back here at the Kennedy Space Center we only have time for a couple more questions Jay Barberry from NBC News in the front row here\n\n[08:24] spk_1: Jess\n\n[08:25] spk_0: uh I would like to\n\n[08:26] spk_3: know if you\n\n[08:28] spk_1: What happened to Challenger Can we assume that it was consumed in the explosion and can you tell us\n\n[08:34] spk_0: specifically what you know\n\n[08:36] spk_1:",
         "ing\n\n[158:25] spk_4: These searches have not revealed any evidence that the crew of Challenger survived\n\n[158:32] spk_4: The dedicated crew members of Challenger\n\n[158:35] spk_4: Our commander Francis Dick Scobie\n\n[158:40] spk_4: Pilot Michael J Smith\n\n[158:43] spk_4: Mission specialist Doctor Judy Resnick\n\n[158:48] spk_4: Ellison Onazuka and Doctor Ronald McNair\n\n[158:53] spk_4: And payload specialists on board were Kristen McAuliffe\n\n[158:57] spk_4: And Greg Jarvis\n\n[159:00] spk_4: All early indications in the launch control center the Kennedy Space Center have indicated that the launch was normal\n\n[159:08] spk_4: Up to approximately 11\n\n[159:11] spk_4: 40 a.m.",
@@ -219,18 +233,19 @@
           "chunk_index": 221
         }
       ],
+      "status": "scored",
       "scores": {
-        "response_relevancy": 0.9999998889938554,
+        "response_relevancy": 0.9785992732386819,
         "faithfulness": 0.0,
-        "bleu_score": 0.07009378515928603,
-        "rouge_score": 0.17142857142857146
+        "bleu_score": 0.10697559366156048,
+        "rouge_score": 0.19512195121951217
       }
     },
     {
       "question": "What was the primary objective of the Apollo 11 mission?",
       "category": "Mission Overview",
       "reference": "Apollo 11's primary objective was to achieve the first crewed lunar landing and return safely to Earth. On July 20, 1969, astronauts Neil A. Armstrong and Edwin E. \"Buzz\" Aldrin Jr. descended in the Lunar Module Eagle and landed in the Sea of Tranquility, while Michael Collins remained in lunar orbit aboard the Command Module Columbia.",
-      "generated_answer": "The primary objective of the Apollo 11 mission was to perform a manned lunar landing and return safely to Earth. This objective was outlined in the NASA Headquarters document OMSF M-D MA 500-11, prepared on July 11, 1969. \n\nAdditionally, the mission included 11 secondary objectives focused on selenological inspection and sampling, as well as assessing the capabilities and limitations of humans and their equipment in the lunar environment.\n\nSources:\n- Apollo 11 | Nasa Archive | NASA_NTRS_Archive_19710015566_textract_full_text",
+      "generated_answer": "The primary objective of the Apollo 11 mission was to perform a manned lunar landing and return safely to Earth. This objective was outlined in the NASA Headquarters document OMSF M-D MA 500-11, prepared on July 11, 1969. \n\nIn addition to this primary objective, there were also 11 secondary objectives related to selenological inspection and sampling, as well as assessing the capabilities and limitations of humans and their equipment in the lunar environment.\n\nSources:\n- Apollo 11 | Nasa Archive | NASA_NTRS_Archive_19710015566_textract_full_text (Source 1)\n- Apollo 11 | Nasa Archive | NASA_NTRS_Archive_19710015566_textract_full_text (Source 2)\n- Apollo 11 | Nasa Archive | NASA_NTRS_Archive_19710015566_textract_full_text (Source 3)",
       "retrieved_contexts": [
         "uarantine Facility arrived at Houston\n06:00\nFlightcrew in Lunar Receiving Laboratory\n10:00\nJuly 30, 1969\nCommand module delivered to Lunar Receiving Laboratory\n23:17\n173\n\n--- PAGE 186 ---\n14. ASSESSMENT OF MISSION OBJECTIVES\nThe single primary mission objective for the Apollo 11 mission (as defined in the\nNASA Headquarters document OMSF M-D MA 500-11 (SE 010-000-1) entitled \"Apollo Flight\nMission Assignments\" and prepared July 11, 1969) was to perform a manned lunar land-\ning and return safely to earth. In addition to the single primary objective, 11 sec-\nondary objectives were delineated from the following two general categories:\n1. To perform selenological inspection and sampling\n2.",
         "earth. In addition to the single primary objective, 11 sec-\nondary objectives were delineated from the following two general categories:\n1. To perform selenological inspection and sampling\n2. To obtain data to assess the capability and limitations of a man and his\nequipment in the lunar environment\nThe 11 secondary objectives are listed in table 14-I and are described in detail in\nNASA Manned Spacecraft Center document SPD 9-R-038 (entitled \"Mission Requirements,\nSA-506/CSM-107/LM-5, G Type Mission Lunar Landing,\" April 17, 1969).\nThe following experiments were assigned to the Apollo 11 mission:\n1. Passive seismic experiment (S-031)\n2. Lunar field geology (S-059)\n3. Laser ranging retroreflector (S-078)\n4. Solar wind composition (S-080)\n5.",
@@ -262,18 +277,19 @@
           "chunk_index": 23
         }
       ],
+      "status": "scored",
       "scores": {
-        "response_relevancy": 0.9999996630641729,
+        "response_relevancy": 0.9999995606349699,
         "faithfulness": 1.0,
         "bleu_score": 0.37255101316096373,
-        "rouge_score": 0.28776978417266186
+        "rouge_score": 0.23255813953488372
       }
     },
     {
       "question": "What role did the Public Affairs Officer play during the Apollo missions?",
       "category": "Mission Overview",
       "reference": "The Public Affairs Officer (PAO) served as the primary communicator during Apollo missions, providing real-time, accurate, and accessible updates to the public and media. The PAO translated technical mission control data into clear commentary, covering spacecraft status, crew activities, and mission milestones, ensuring transparency and engagement during these historic endeavors.",
-      "generated_answer": "The Public Affairs Officer (PAO) during the Apollo missions served as a key communicator between the mission control and the public, providing updates and commentary on the mission's progress. The PAO was responsible for relaying information about the crew's activities, mission status, and significant events occurring during the flight. This included reporting on conversations with the crew, describing the spacecraft's condition, and sharing insights about the mission's objectives and achievements.\n\nFor example, during the Apollo 11 mission, the PAO provided updates on the crew's breakfast period, reported on weather observations made by Buzz Aldrin, and described the views of Earth from the spacecraft. The PAO also facilitated the playback of recorded conversations and provided commentary on visual feeds from the spacecraft.\n\nOverall, the PAO played a crucial role in ensuring that the public was informed and engaged with the mission, enhancing transparency and understanding of NASA's activities.\n\nSources:\n- Apollo 11 | Public Affairs Officer | a11transcript_pao_textract_full_text",
+      "generated_answer": "The Public Affairs Officer (PAO) during the Apollo missions, including Apollo 11, played a crucial role in communicating mission updates and information to the public and media. The PAO was responsible for providing real-time commentary and updates on the mission's status, including the activities of the crew, their interactions with mission control, and significant events occurring during the mission.\n\nFor example, during Apollo 11, the PAO reported on the crew's activities, such as their breakfast period and conversations with mission control. The PAO also relayed information about the crew's observations, such as Buzz Aldrin's report on weather disturbances and descriptions of the view of Earth from space. Additionally, the PAO facilitated the playback of recorded conversations and provided commentary on visual feeds from the spacecraft.\n\nOverall, the PAO served as a bridge between the mission operations and the public, ensuring that critical information was disseminated effectively.\n\nSources:\n- Apollo 11 | Public Affairs Officer | a11transcript_pao_textract_full_text",
       "retrieved_contexts": [
         "r any further conversation between spacecraft\ncommunicator, Ron Evans, here in mission control and the crew of Apollo 11, which at this\ntime is likely in the middle of their breakfast period.\nPAO\nThis is Apollo Control still standing by as the Apollo 11 about a third of the way through\nthe front side pass on revolution number 10. Still in the midst of their breakfast period.\nVarious console positions are preparing numbers for maneuver times, attitudes, and so on for\nthe day's activities to pass to spacecraft communicator who in turn will pass them up to the\ncrew.",
         "play\nthose back following the briefing. At 31 hours, 22 minutes, this is Apollo Control.\n»» END OF TAPE <<<<\nCDT 16:53 - GET 32:21 - 117/1a\nPAO\nThis is Apollo Control at 32 hours 21 minutes. During the Change of Shift Press Conference\nwe had about 3 minutes of conversation with the crew. During that conversation, Buzz\nAldrin reported on what appeared to be a weather disturbance off Cuba and the Caribbean\n90\n\n--- PAGE 93 ---\n7-17-69\nAPOLLO 11 - MISSION COMMENTARY\nand we also had some descriptions from Aldrin on the view of Earth from the spacecraft's\npresent position. We'll played that back for you now and then stand by for any further live\nconversation with the crew.\nSC\nYou sure do get a perspective in this thing in Zero G?",
@@ -305,18 +321,19 @@
           "chunk_index": 483
         }
       ],
+      "status": "scored",
       "scores": {
-        "response_relevancy": 0.9863960135216717,
-        "faithfulness": 0.6,
-        "bleu_score": 0.27967313420783546,
-        "rouge_score": 0.213953488372093
+        "response_relevancy": 0.9863982819137126,
+        "faithfulness": 0.7333333333333333,
+        "bleu_score": 0.36638596646133265,
+        "rouge_score": 0.21596244131455397
       }
     },
     {
       "question": "How did the Apollo 13 mission contribute to improvements in NASA's safety protocols?",
       "category": "Safety and Innovation",
       "reference": "Apollo 13 prompted significant advancements in NASA's safety protocols, including the redesign of oxygen tanks to enhance reliability, improved crew training for emergency scenarios, and strengthened communication protocols between flight crews and mission control. The mission underscored the importance of system redundancy, which became a cornerstone of subsequent spacecraft design.",
-      "generated_answer": "The Apollo 13 mission, which experienced a critical in-flight emergency due to an oxygen tank rupture, led to significant improvements in NASA's safety protocols. The incident highlighted vulnerabilities in spacecraft design and operational procedures, prompting a thorough review and subsequent enhancements in safety measures.\n\nKey contributions to safety protocols included:\n\n1. **Design Reviews and Modifications**: Following the Apollo 13 incident, NASA conducted extensive evaluations of spacecraft systems. This included the assessment of the oxygen tanks and the implementation of design changes to prevent similar failures in future missions.\n\n2. **Enhanced Preflight Training**: The effectiveness of preflight training was underscored by the crew's ability to manage the crisis during Apollo 13. This led to an emphasis on more rigorous training programs that included simulations of emergency scenarios to better prepare astronauts for unexpected situations.\n\n3. **Improved Communication Protocols**: The mission underscored the importance of clear communication between the crew and mission control. This resulted in refined communication protocols to ensure that critical information could be relayed effectively during emergencies.\n\n4. **Procedural Updates**: The incident prompted updates to operational procedures, including those related to the handling of equipment and the management of spacecraft systems under duress. This included protocols for jettisoning modules and managing life support systems during emergencies.\n\n5. **Safety Culture**: The Apollo 13 mission reinforced the need for a safety-first culture within NASA, leading to increased vigilance regarding risk management and safety assessments in all aspects of mission planning and execution.\n\nThese improvements were not only crucial for subsequent Apollo missions but also laid the groundwork for safety protocols in future NASA programs.\n\nSources:\n- Apollo 13 | Public Affairs Officer | AS13_PAO_textract_full_text\n- Apollo 11 | Nasa Archive | NASA_NTRS_Archive_19710015566_textract_full_text",
+      "generated_answer": "The Apollo 13 mission, although it faced a critical in-flight emergency, provided significant insights that led to improvements in NASA's safety protocols. The mission's challenges, particularly the failure of the service module's oxygen tank, highlighted the need for enhanced safety measures and procedures.\n\n1. **Anomaly Investigation and Resolution**: Following the incident with the burst disk in the supercritical helium tank, NASA conducted thorough investigations to understand the failure mechanisms. This led to the closure of the anomaly and the implementation of better monitoring systems for pressure levels in tanks.\n\n2. **Preflight Training and Preparedness**: The mission underscored the importance of rigorous preflight training for astronauts. The crew's ability to respond effectively to the emergency was a direct result of their extensive training, which was subsequently emphasized in future missions to ensure that astronauts were better prepared for unexpected situations.\n\n3. **Procedural Enhancements**: The lessons learned from the Apollo 13 crisis prompted NASA to revise and enhance operational procedures, including those related to spacecraft systems monitoring, emergency protocols, and communication between ground control and the crew during critical phases of the mission.\n\nThese improvements were aimed at preventing similar incidents in future missions and ensuring the safety of astronauts during spaceflight.\n\n### Sources\n- Apollo 11 | Nasa Archive | NASA_NTRS_Archive_19710015566_textract_full_text\n- Apollo 13 | Public Affairs Officer | AS13_PAO_textract_full_text",
       "retrieved_contexts": [
         "on the work table\nwill be installed on a mockup table and will be evaluated for possible incorporation on\nApollo 13 and subsequent missions.\nThis anomaly is closed.\n200\n\n--- PAGE 213 ---\n17. CONCLUSIONS\nThe Apollo 11 mission, which included a manned lunar landing and lunar surface ex-\nploration, was conducted with skill, precision, and relative ease. The excellent per-\nformance of the spacecraft in the preceding four flights and the thorough planning in all\naspects of the program permitted the safe and efficient execution of this mission. The\nfollowing conclusions are drawn from the information contained in this report.\n1. The effectiveness of preflight training was reflected in the skill and precision\nwith which the crew executed the lunar landing.",
         "swing arm back to the 12 degree\nor park position. Launch site recovery forces have called in\nat this point and have indicated they are on station and ready to\nsupport the launch of Apollo 13. The prime crew inside the\nspacecraft at this time, left the Manned Spacecraft Operations\nBuilding at Kennedy Space Center at 11:07 AM EST this morning\non their way out to the pad. They took the 8 mile trip in the\ntransfer van, went up to the white room level where spacecraft\ncommander Jim Lovell was the first one to board the spacecraft\nat 11:32 AM. He was followed by the lunar module pilot who\nmoved in, Fred Haise moved into the right-hand seat at 11:32.\nThe command module pilot stood by in the elevator with a suit\ntechnician, was the last one to come aboard.",
@@ -348,18 +365,19 @@
           "chunk_index": 1796
         }
       ],
+      "status": "scored",
       "scores": {
-        "response_relevancy": 0.9189477112316387,
-        "faithfulness": 0.0,
-        "bleu_score": 0.1453171551194089,
-        "rouge_score": 0.19411764705882353
+        "response_relevancy": 0.9182745137008697,
+        "faithfulness": 0.06666666666666667,
+        "bleu_score": 0.14476355589511378,
+        "rouge_score": 0.17985611510791366
       }
     },
     {
       "question": "What technical systems were used during the Apollo 11 launch countdown?",
       "category": "Technical",
       "reference": "The Apollo 11 launch countdown involved rigorous monitoring of critical systems, including the emergency detection system, guidance and navigation systems, propellant loading (liquid oxygen and hydrogen), computer diagnostics, and communication networks. The countdown was orchestrated from Mission Control at the Manned Spacecraft Center in Houston, ensuring all systems were nominal for liftoff.",
-      "generated_answer": "During the Apollo 11 launch countdown, several technical systems were utilized to ensure the mission's success. Key systems and processes included:\n\n1. **Automatic Sequence System**: This system supervised hundreds of events occurring during the final countdown, allowing for automated management of various launch operations.\n\n2. **Launch Control Team Monitoring**: The launch team in the control center monitored \"red-line values,\" which are critical tolerances for temperatures and pressures. This monitoring was essential to ensure that all systems remained within safe operational limits.\n\n3. **Propellant Tank Pressurization**: The vehicle's propellant tanks were pressurized as part of the countdown sequence, indicating readiness for launch.\n\n4. **Communication Systems**: The countdown was supported by communication systems that facilitated coordination among various teams and systems, although there was a noted communications problem that delayed the start of liquid hydrogen loading.\n\nThese systems collectively contributed to the successful management of the countdown leading to the launch of Apollo 11.\n\n### Sources\n- Apollo 11 | Evaluation Report | 19900066485_textract_full_text\n- Apollo 11 | Public Affairs Officer | a11transcript_pao_textract_full_text",
+      "generated_answer": "During the Apollo 11 launch countdown, several technical systems were utilized to ensure the successful execution of the countdown and launch operations. Key systems included:\n\n1. **Automatic Sequence System**: This system was responsible for supervising hundreds of events occurring in the final minutes of the countdown, ensuring that all systems were functioning correctly and in sequence.\n\n2. **Propellant Pressurization Systems**: As the countdown progressed, the vehicle's propellant tanks were pressurized, which is a critical step in preparing the launch vehicle for liftoff.\n\n3. **Launch Control Monitoring Systems**: The launch team monitored various \"red-line values,\" which are tolerances for temperatures and pressures that should not be exceeded. This monitoring was essential to ensure the safety and integrity of the launch vehicle.\n\n4. **Communication Systems**: These systems facilitated coordination among the launch team and allowed for real-time updates and troubleshooting during the countdown.\n\nThe countdown began at -28 hours on July 14, 1969, and included scheduled holds and adjustments, such as a 25-minute delay in the loading of liquid hydrogen (LH₂) due to a communications issue, which was later recovered.\n\nThese systems collectively contributed to the successful management of the countdown leading to the historic Apollo 11 launch.\n\n### Sources\n- Apollo 11 | Evaluation Report | 19900066485_textract_full_text\n- Apollo 11 | Public Affairs Officer | a11transcript_pao_textract_full_text",
       "retrieved_contexts": [
         "h Umbilical Tower (LUT) and support equipment was minor.\n3.2 PRELAUNCH MILESTONES\nA chronological summary of events and preparations leading to the launch\nof AS-506 is contained in Table 3-1.\n3.3 COUNTDOWN EVENTS\nThe AS-506/Apollo 11 terminal countdown was picked up at -28 hours on\nJuly 14, 1969 at 17:00:00 EDT. Scheduled holds of 11 hours duration at\n-9 hours in the count, and 1 hour 32 minutes duration at -3 hours 30\nminutes, were the only holds initiated. The start of S-II LH₂ loading\nwas delayed 25 minutes due to a communications problem in the PTCR. How-\never, this time was recovered during the hold at -3 hours 30 minutes and\nSpace Vehicle (SV) activities were on schedule when the countdown re-\nsumed.",
         "s of the mission at this time. We're on an automatic sequence system as the\ncomputer supervises hundreds of events occurring over these last few minutes. T-2 minutes,\n45 seconds and counting.\nCDT 8:26 - GET T-5:52 - 14/2\nPAO\nThe members of the launch team here in the control center monitoring a number of what\nwe call red-line values. These are tolerances we don't want to go above and below in\ntemperatures and pressures. They're standing by to call out any deviations from our plans.\nTwo minutes, 32 seconds and counting. We're still GO on Apollo 11 at this time. The vehicle\nstarting to pressurize as far as the propellant tanks are concerned, and all is still GO as we\nmonitor our status for it. Two minutes, 10 seconds and counting.",
@@ -391,18 +409,19 @@
           "chunk_index": 22
         }
       ],
+      "status": "scored",
       "scores": {
-        "response_relevancy": 0.9533836728828305,
-        "faithfulness": 1.0,
-        "bleu_score": 0.1285486554236781,
-        "rouge_score": 0.17699115044247787
+        "response_relevancy": 0.9533679994168865,
+        "faithfulness": 0.47368421052631576,
+        "bleu_score": 0.1392908359945467,
+        "rouge_score": 0.15498154981549814
       }
     },
     {
       "question": "What was the timeline of events leading up to the Challenger launch on January 28, 1986?",
       "category": "Timeline",
       "reference": "The STS-51L launch sequence experienced multiple delays due to weather and technical holds. Despite concerns about unusually low temperatures, the launch proceeded on January 28, 1986, at 11:38 AM EST. Post-investigation revealed that the cold conditions contributed to the failure of the right Solid Rocket Booster's O-ring seal, leading to the tragic loss of the vehicle and crew.",
-      "generated_answer": "The timeline of events leading up to the Challenger launch on January 28, 1986, includes the following key points:\n\n1. **Pre-launch Preparations**: Continuous reviews of the status of the Challenger were conducted leading up to the launch. The decision to proceed with the launch was made based on recommendations from the supporting team, indicating that they felt the Challenger was ready for launch.\n\n2. **Launch Window**: The launch window for STS-51L opened at 10:38 a.m. Eastern Time and was scheduled to close at 12:38 p.m. on January 28, 1986.\n\n3. **Countdown Sequence**: The countdown proceeded with various checks and confirmations. Notably, at T minus 45 seconds, the solid rocket booster flight instrumentation recorders began recording. \n\n4. **Launch Sequence**: The final countdown proceeded with key milestones:\n   - T minus 30 seconds: Auto sequence start was achieved.\n   - T minus 21 seconds: The hydraulic power units for the solid rocket boosters started.\n   - T minus 15 seconds: The countdown reached 15 seconds.\n   - T minus 10 seconds: The main engine start was initiated.\n   - At T zero: The Challenger lifted off successfully, marking the beginning of the 25th Space Shuttle mission.\n\nThis timeline encapsulates the critical moments leading up to the launch of Challenger, culminating in its liftoff.\n\n### Sources\n- Challenger | Mission Audio | 109-AAG_STS-51L_Mission_Audio_transcript\n- Challenger | Mission Audio | 108-AAG_STS-51L_Mission_Audio_transcript",
+      "generated_answer": "The timeline of events leading up to the Challenger launch on January 28, 1986, is as follows:\n\n1. **Pre-Launch Preparations**: In the days leading up to the launch, the status of the Challenger was continually reviewed. The decision to proceed with the launch was made based on recommendations from the supporting team, indicating that they believed Challenger was ready for the mission.\n\n2. **Launch Window**: The launch window for STS-51L opened at 10:38 a.m. Eastern Time and was scheduled to close at 12:38 p.m. on January 28, 1986.\n\n3. **Countdown Sequence**: The countdown proceeded with various checks and confirmations. Key events included:\n   - At T minus 45 seconds, the solid rocket booster flight instrumentation recorders began recording.\n   - At T minus 30 seconds, the auto sequence start goal was achieved.\n   - At T minus 21 seconds, the hydraulic power units for the solid rocket boosters started.\n   - At T minus 15 seconds, the countdown reached 10 seconds, leading to main engine start.\n\n4. **Launch**: The Challenger lifted off successfully at 11:38 a.m. Eastern Time, marking the beginning of the 25th Space Shuttle mission.\n\nThis timeline captures the critical moments leading up to the launch, including preparations and the countdown sequence. However, it does not detail the specific discussions or decisions made by NASA officials regarding the launch readiness, which were part of the ongoing assessment process.\n\n### Sources\n- Source 1: Challenger | Mission Audio | 109-AAG_STS-51L_Mission_Audio_transcript\n- Source 2: Challenger | Mission Audio | 108-AAG_STS-51L_Mission_Audio_transcript\n- Source 3: Challenger | Mission Audio | 108-AAG_STS-51L_Mission_Audio_transcript",
       "retrieved_contexts": [
         "weekend and yesterday and continually reviewed the status of Challenger right up until launch this morning All of the people involved in this program to my knowledge felt that Challenger was quite ready to go and I made the decision along with the recommendation from the team supporting me that we launch\n\n[01:24] spk_1: We're going to the Marshall Space Flight Center for a couple of questions\n\n[01:30] spk_0: Martin Burkey with\n\n[01:31] spk_2: Huntsville Times uh can you tell me what this does to the schedule on down the line and including the launch at Vandenberg\n\n[01:39] spk_0: No I'm not prepared to do that What I have done is basically suspend operations for a few days so we can sit down and assess this and you know we're obviously not going to pick up an",
         "ssion 51L with America's first private citizen to fly aboard the shuttle in NASA's spaceflight participation program This will be the 10th flight for the Orbiter Challenger and the 25th launch for the Space transportation system The launch window opens at 10:38 a.m. Eastern and will close at 12:38 p.m.",
@@ -434,38 +453,43 @@
           "chunk_index": 200
         }
       ],
+      "status": "scored",
       "scores": {
-        "response_relevancy": 0.9456726172862729,
-        "faithfulness": 1.0,
-        "bleu_score": 0.2624310277292268,
-        "rouge_score": 0.14432989690721648
+        "response_relevancy": 0.9487423624768517,
+        "faithfulness": 0.8125,
+        "bleu_score": 0.2709064987810631,
+        "rouge_score": 0.1393939393939394
       }
     }
   ],
   "aggregate": {
-    "response_relevancy": {
-      "mean": 0.9718676590960875,
-      "min": 0.9189477112316387,
-      "max": 1.0000000000000002,
-      "count": 10
-    },
-    "faithfulness": {
-      "mean": 0.6641666666666667,
-      "min": 0.0,
-      "max": 1.0,
-      "count": 10
-    },
     "bleu_score": {
-      "mean": 0.17280871531966596,
+      "mean": 0.1925763181731809,
       "min": 0.042465493726565724,
       "max": 0.37255101316096373,
-      "count": 10
+      "count": 10,
+      "errors": 0
+    },
+    "faithfulness": {
+      "mean": 0.6487338611680717,
+      "min": 0.0,
+      "max": 1.0,
+      "count": 10,
+      "errors": 0
+    },
+    "response_relevancy": {
+      "mean": 0.9663391840112474,
+      "min": 0.9170286838828333,
+      "max": 1.0000000000000002,
+      "count": 10,
+      "errors": 0
     },
     "rouge_score": {
-      "mean": 0.19788959298558378,
-      "min": 0.12658227848101264,
-      "max": 0.28776978417266186,
-      "count": 10
+      "mean": 0.20174003602114135,
+      "min": 0.12753623188405797,
+      "max": 0.3312883435582822,
+      "count": 10,
+      "errors": 0
     }
   }
 }
