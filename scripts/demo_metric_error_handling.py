@@ -36,20 +36,33 @@ class NonNumeric:
         return "not-a-number"
 
 
+class NaN:
+    async def single_turn_ascore(self, sample):
+        return float("nan")
+
+
+class Infinity:
+    async def single_turn_ascore(self, sample):
+        return float("inf")
+
+
 metrics = [
     ("ok", Ok()),
     ("zero", GenuineZero()),
     ("boom", Boom()),
     ("none", ReturnsNone()),
     ("bad", NonNumeric()),
+    ("nan", NaN()),
+    ("inf", Infinity()),
 ]
 scores, errors = r._run_async(r._score_metrics(metrics, object()))
 print("scores:", scores)
 print("errors:", errors)
 
 assert scores == {"ok": 0.5, "zero": 0.0}, scores
-assert set(errors) == {"boom", "none", "bad"}, errors
+assert set(errors) == {"boom", "none", "bad", "nan", "inf"}, errors
 assert "RuntimeError" in errors["boom"] and "simulated" in errors["boom"]
 assert "None" in errors["none"]
 assert "non-numeric" in errors["bad"]
+assert "non-finite" in errors["nan"] and "non-finite" in errors["inf"]
 print("RESULT: PASS - failures are explicit; genuine 0.0 is preserved")

@@ -193,3 +193,34 @@ openai 3.66.0, streamlit 1.68.0 (isolated .venv).
    Result: PASSED (failures surfaced explicitly; no fake 0.0 scores).
    Evidence: test_results/metric_error_handling.txt
              test_results/metric_error_handling.json
+
+******************************
+
+6) Module import fix (review follow-up: missing Tuple import)
+
+   Python 3.8-3.13 evaluates annotations at function-definition time, so the
+   missing Tuple import in ragas_evaluator.py raised NameError on import.
+
+   python -m py_compile <all modules and scripts>
+   py_compile: PASS
+
+   python scripts/check_annotation_imports.py
+   scanned 9 files
+   PASS: every annotation name is imported or defined
+
+   Negative control (same checker against a file with the original defect):
+   problems: ["bad_annotation.py:1: undefined annotation name 'Tuple'"]
+   PASS: checker detects the original missing-Tuple defect
+
+   python -c "typing.get_type_hints(ragas_evaluator._score_metrics)"
+   {'return': typing.Tuple[typing.Dict[str, float], typing.Dict[str, str]]}
+   PASS: annotations resolve on Python 3.14
+
+   python scripts/demo_metric_error_handling.py
+   PASS (now also covers NaN/Inf as explicit metric errors)
+
+   python -c "import chat"
+   PASS
+
+   Result: PASSED.
+   Evidence: test_results/annotation_import_check.txt

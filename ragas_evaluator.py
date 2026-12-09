@@ -43,12 +43,13 @@ Notes
 import os
 import sys
 import json
+import math
 import asyncio
 import logging
 import argparse
 from datetime import datetime
 from pathlib import Path
-from typing import Dict, List, Optional, Any
+from typing import Dict, List, Optional, Any, Tuple
 
 import llm_client
 import rag_client
@@ -181,9 +182,9 @@ async def _score_metrics(
     tuple[dict[str, float], dict[str, str]]
         ``(scores, score_errors)``.  ``scores`` contains only successfully
         computed numeric values.  ``score_errors`` maps a metric name to the
-        reason it could not be computed (raised exception or non-numeric
-        result), so failures are never reported as a valid ``0.0`` score.
-        A failing metric does not prevent the remaining metrics (and
+        reason it could not be computed (raised exception, non-numeric or
+        non-finite result), so failures are never reported as a valid ``0.0``
+        score.  A failing metric does not prevent the remaining metrics (and
         questions) from being evaluated.
     """
     results: Dict[str, float] = {}
@@ -208,13 +209,24 @@ async def _score_metrics(
             continue
 
         try:
-            results[metric_name] = float(score)
+            numeric_score = float(score)
         except (TypeError, ValueError):
             message = f"metric returned a non-numeric score: {score!r}"
             logger.warning(
                 f"Couldn't calculate the score for metric {metric_name}: {message}"
             )
             score_errors[metric_name] = message
+            continue
+
+        if not math.isfinite(numeric_score):
+            message = f"metric returned a non-finite score: {numeric_score!r}"
+            logger.warning(
+                f"Couldn't calculate the score for metric {metric_name}: {message}"
+            )
+            score_errors[metric_name] = message
+            continue
+
+        results[metric_name] = numeric_score
 
     return results, score_errors
 
@@ -444,10 +456,12 @@ def evaluate_batch(
     Returns
     -------
     dict[str, Any]
-        ``metadata`` (configuration + output path), ``per_question`` (question,
-        reference, generated answer, retrieved excerpts, source identifiers and
-        metric scores or error) and ``aggregate`` (mean/min/max/count per
-        metric, computed only from successful numeric scores).
+        ``metadata`` (configuration + output path), ``evaluation_summary``
+        (per-status question counts and metric error counts), ``per_question``
+        (question, status, reference, generated answer, retrieved excerpts,
+        source identifiers and metric scores or error) and ``aggregate``
+        (mean/min/max/count/errors per metric, computed only from successful
+        numeric scores; mean/min/max are ``None`` when no valid score exists).
 
     Notes
     -----
@@ -460,8 +474,9 @@ def evaluate_batch(
       gets a ``status`` and the failed metrics appear under
       ``scores["score_errors"]``; aggregates report ``count`` (successful
       scores) and ``errors`` separately.
-    * Dataset items that provide their own ``contexts`` (JSON datasets) keep
-      them; the bundled text dataset has none, so retrieval always runs.
+    * Retrieval always runs against the configured collection: any
+      dataset-provided ``contexts`` are ignored, so every answer is grounded
+      in the same persisted evidence the chat application uses.
     """
     if not os.path.exists(dataset_path):
         return {"error": f"Dataset file not found: {dataset_path}"}

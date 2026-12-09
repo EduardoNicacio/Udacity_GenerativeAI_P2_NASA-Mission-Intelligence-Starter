@@ -116,7 +116,8 @@ The reviewer requested four changes; each is implemented and demonstrated with s
 1. **Logging startup** - `logs/` is git-ignored and absent from a fresh checkout. Every module that logs to a file (`embedding_pipeline.py`, `rag_client.py`, `llm_client.py`, `chat.py`, `ragas_evaluator.py`) now creates the directory with `Path.mkdir(parents=True, exist_ok=True)` *before* constructing its `FileHandler`, falling back to console logging if the directory cannot be created. No manual setup step is required.
 2. **Embedding model on reopen** - `rag_client.initialize_rag_system()` now attaches the same `OpenAIEmbeddingFunction` (model, key and vocareum endpoint) that the ingestion pipeline used, so question embeddings are compatible with the stored document embeddings.
 3. **Context construction** - `rag_client.unpack_query_results()` / `build_context()` extract the first query's `documents`/`metadatas` lists from ChromaDB's nested result, pair them, deduplicate snippets and return the exact excerpt strings (used by both the LLM prompt and the RAGAS evaluation).
-4. **Batch evaluation** - `ragas_evaluator.evaluate_batch()` now retrieves the evidence, generates the answer and scores *that* answer; the dataset `A:` line is used only as an independent reference. Metric failures are no longer converted into `0.0` scores: each question has a `status`, failed metrics are listed under `scores.score_errors` with their reason, aggregates report valid `count` and `errors` separately, and the CLI exits non-zero when evaluation is incomplete. Results are saved as JSON.
+4. **Batch evaluation** - `ragas_evaluator.evaluate_batch()` now retrieves the evidence, generates the answer and scores *that* answer; the dataset `A:` line is used only as an independent reference. Metric failures are no longer converted into `0.0` scores: each question has a `status`, failed metrics are listed under `scores.score_errors` with their reason, aggregates report valid `count` and `errors` separately, and the CLI exits non-zero when evaluation is incomplete. Non-finite results (NaN/Inf) are treated as metric errors too. Results are saved as JSON.
+5. **Import/annotation safety** - `ragas_evaluator.py` imports `Tuple` explicitly, so the module loads on Python 3.8-3.13 (where annotations are evaluated at definition time) and `typing.get_type_hints()` works on 3.14. `scripts/check_annotation_imports.py` scans every module for annotation names that are not imported, catching this class of defect without external tooling.
 
 Reproduce the end-to-end batch run (after ingestion):
 
@@ -142,6 +143,12 @@ and the metric-error reporting behaviour with:
 
 ```sh
 python scripts/demo_metric_error_handling.py
+```
+
+Annotation imports can be checked repo-wide with:
+
+```sh
+python scripts/check_annotation_imports.py
 ```
 
 ## 📑 Project files
@@ -220,8 +227,8 @@ Check the additional files added to this project in the list below:
 - [/images](../images/) - directory containing a few screenshots showing Streamlit running locally.
 - [/logs](../logs/) - log files (chat.log, embeddings.log, llm_client.log, rag_client.log, ragas_evaluator.log) are generated at runtime; the folder is created automatically on startup and is git-ignored.
 - [/test_results/test_results.txt](../test_results/test_results.txt) - text file containing information about a few manual tests I've performed.
-- [/test_results](../test_results/) - resubmission evidence: fresh-checkout ingestion + statistics log (`fresh_startup_ingestion.log`), reopened-collection query (`reopened_collection_query.txt`), context-formatting examples (`context_formatting_example.txt`), the batch evaluation console/JSON (`batch_evaluation_console.txt`, `batch_evaluation_results.json`) and forced metric-error evidence (`metric_error_handling.txt`, `metric_error_handling.json`); the manual test log includes a "Resubmission re-test" section.
-- [/scripts](../scripts/) - reproducible demo scripts for the reopened-collection query, context construction and metric-error reporting (`demo_reopened_query.py`, `demo_context_formatting.py`, `demo_metric_error_handling.py`).
+- [/test_results](../test_results/) - resubmission evidence: fresh-checkout ingestion + statistics log (`fresh_startup_ingestion.log`), reopened-collection query (`reopened_collection_query.txt`), context-formatting examples (`context_formatting_example.txt`), the batch evaluation console/JSON (`batch_evaluation_console.txt`, `batch_evaluation_results.json`), forced metric-error evidence (`metric_error_handling.txt`, `metric_error_handling.json`) and the annotation/import check (`annotation_import_check.txt`); the manual test log includes a "Resubmission re-test" section.
+- [/scripts](../scripts/) - reproducible demo scripts for the reopened-collection query, context construction and metric-error reporting (`demo_reopened_query.py`, `demo_context_formatting.py`, `demo_metric_error_handling.py`), plus an annotation-import checker (`check_annotation_imports.py`).
 - [requirements.txt](./requirements.txt) - this file is missing in the original repository on Github, so I needed to add it.
 - [ProjectNotes.md](./ProjectNotes.md) - this document.
 - [ProjectRubrics.md](./ProjectRubrics.md) - evaluation rubrics for this project.

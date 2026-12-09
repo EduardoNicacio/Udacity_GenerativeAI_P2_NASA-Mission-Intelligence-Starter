@@ -1,0 +1,53 @@
+﻿# Annotation import check - reviewer follow-up (missing Tuple import)
+# Generated: 2026-12-09
+#
+# Python 3.8-3.13 evaluates annotations at function-definition time, so a
+# missing typing import crashes module import. Python 3.14 defers evaluation,
+# but typing.get_type_hints() still raises NameError for the same defect.
+# This evidence proves the import is fixed and that annotations resolve.
+#
+# Interpreter: Python 3.14.7 (.venv). No 3.8-3.13 runtime is installed on
+# this machine; the AST check below is version-independent and mirrors
+# Pyflakes' undefined-name rule for annotations.
+
+
+# Command: python -m py_compile <all modules and scripts>
+py_compile: PASS 
+
+# Command: python scripts/check_annotation_imports.py
+scanned 9 files
+  - chat.py
+  - embedding_pipeline.py
+  - llm_client.py
+  - rag_client.py
+  - ragas_evaluator.py
+  - scripts\check_annotation_imports.py
+  - scripts\demo_context_formatting.py
+  - scripts\demo_metric_error_handling.py
+  - scripts\demo_reopened_query.py
+
+PASS: every annotation name is imported or defined
+
+# Negative control: checker run against a file with the original defect
+problems: ["bad_annotation.py:1: undefined annotation name 'Tuple'"]
+PASS: checker detects the original missing-Tuple defect
+
+# Command: typing.get_type_hints() on ragas_evaluator functions
+score_metrics: {'return': typing.Tuple[typing.Dict[str, float], typing.Dict[str, str]]}
+evaluate_response_quality: {'question': <class 'str'>, 'answer': <class 'str'>, 'contexts': typing.List[str], 'reference': str | None, 'return': typing.Dict[str, typing.Any]}
+PASS: annotations resolve on Python 3.14
+
+# Command: python scripts/demo_metric_error_handling.py
+2026-12-09 07:45:51,934 - WARNING - Couldn't calculate the score for metric boom: simulated metric failure
+2026-12-09 07:45:51,935 - WARNING - Couldn't calculate the score for metric none: metric returned no score (None)
+2026-12-09 07:45:51,935 - WARNING - Couldn't calculate the score for metric bad: metric returned a non-numeric score: 'not-a-number'
+2026-12-09 07:45:51,935 - WARNING - Couldn't calculate the score for metric nan: metric returned a non-finite score: nan
+2026-12-09 07:45:51,935 - WARNING - Couldn't calculate the score for metric inf: metric returned a non-finite score: inf
+scores: {'ok': 0.5, 'zero': 0.0}
+errors: {'boom': 'RuntimeError: simulated metric failure', 'none': 'metric returned no score (None)', 'bad': "metric returned a non-numeric score: 'not-a-number'", 'nan': 'metric returned a non-finite score: nan', 'inf': 'metric returned a non-finite score: inf'}
+RESULT: PASS - failures are explicit; genuine 0.0 is preserved
+# Command: python -c "import chat"
+2026-12-09 07:45:58.090 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+PASS: chat.py imports
+
+# Result: PASS
